@@ -1,0 +1,54 @@
+import { ranking, type Game, type Player } from '../lib/game'
+
+interface Props {
+  game: Game
+  winner: Player
+  onRematch: () => void
+  onNewGame: () => void
+  onUndo: () => void
+}
+
+export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo }: Props) {
+  const ranked = ranking(game)
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/95 backdrop-blur">
+      <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 safe-top safe-bottom">
+        <div className="py-10 text-center">
+          <div className="text-7xl">🏆</div>
+          <h1 className="mt-4 text-4xl font-black text-amber-400">{winner.name}</h1>
+          <p className="mt-1 text-lg text-slate-300">gewinnt nach {game.rounds.length} Runden!</p>
+        </div>
+
+        <ol className="flex flex-col gap-2">
+          {ranked.map(({ player, total }, i) => (
+            <li
+              key={player.id}
+              className={`flex items-center gap-3 rounded-2xl px-4 py-3 ${
+                i === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800'
+              }`}
+            >
+              <span className="w-6 text-center font-bold">{i + 1}.</span>
+              <span className="flex-1 truncate text-lg font-semibold">{player.name}</span>
+              <span className="text-2xl font-black tabular-nums">{total}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-auto flex flex-col gap-2 pt-8">
+          <button
+            onClick={onRematch}
+            className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-slate-950"
+          >
+            Nochmal mit gleichen Spielern
+          </button>
+          <button onClick={onNewGame} className="w-full rounded-2xl bg-slate-800 py-4 text-lg font-bold">
+            Neues Spiel
+          </button>
+          <button onClick={onUndo} className="w-full py-3 text-sm font-semibold text-slate-400">
+            ↶ Letzte Runde korrigieren
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
