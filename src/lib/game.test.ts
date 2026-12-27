@@ -56,4 +56,37 @@ describe('game', () => {
     expect(g.players).toEqual(base.players)
     expect(g.rounds).toHaveLength(0)
   })
+
+  describe('Spieler bearbeiten', () => {
+    it('neuer Spieler startet mit 0 und hat keine alten Rundeneinträge', () => {
+      const g = gameReducer(withRounds(base, [10, 20, 30]), { type: 'addPlayer', name: ' David ' })!
+      const david = g.players[3]
+      expect(david.name).toBe('David')
+      expect(totals(g)[david.id]).toBe(0)
+      expect(g.rounds[0][david.id]).toBeUndefined()
+    })
+
+    it('umbenennen, leere Namen werden ignoriert', () => {
+      const g = gameReducer(base, { type: 'renamePlayer', id: anna.id, name: 'Annika' })!
+      expect(g.players[0].name).toBe('Annika')
+      expect(gameReducer(g, { type: 'renamePlayer', id: anna.id, name: '  ' })).toBe(g)
+    })
+
+    it('entfernen, aber nie unter 2 Spieler', () => {
+      const g = gameReducer(base, { type: 'removePlayer', id: clara.id })!
+      expect(g.players.map((p) => p.name)).toEqual(['Anna', 'Ben'])
+      expect(gameReducer(g, { type: 'removePlayer', id: ben.id })).toBe(g)
+    })
+
+    it('entfernter Spieler zählt nicht mehr für den Sieg', () => {
+      const g = gameReducer(withRounds(base, [10, 20, 250]), { type: 'removePlayer', id: clara.id })!
+      expect(gameStatus(g).kind).toBe('playing')
+    })
+
+    it('Reihenfolge ändern', () => {
+      const g = gameReducer(base, { type: 'movePlayer', id: clara.id, dir: -1 })!
+      expect(g.players.map((p) => p.name)).toEqual(['Anna', 'Clara', 'Ben'])
+      expect(gameReducer(g, { type: 'movePlayer', id: anna.id, dir: -1 })).toBe(g)
+    })
+  })
 })

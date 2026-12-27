@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState } from 'react'
 import { HistoryScreen } from './components/HistoryScreen'
+import { PlayersSheet } from './components/PlayersSheet'
 import { RoundEntry } from './components/RoundEntry'
 import { Scoreboard } from './components/Scoreboard'
 import { SetupScreen } from './components/SetupScreen'
@@ -15,7 +16,7 @@ type View = { kind: 'board' } | { kind: 'entry'; editIndex?: number } | { kind: 
 export default function App() {
   const [{ game, history }, dispatch] = useReducer(appReducer, undefined, loadAppState)
   const [view, setView] = useState<View>({ kind: 'board' })
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [sheet, setSheet] = useState<'menu' | 'players' | null>(null)
   /** Namen des letzten Spiels, um sie bei "Neues Spiel" vorzubelegen */
   const [lastNames, setLastNames] = useState<string[]>([])
 
@@ -52,7 +53,7 @@ export default function App() {
 
   const newGame = () => {
     if (game.rounds.length > 0 && status.kind !== 'finished' && !confirm('Laufendes Spiel beenden?')) return
-    setMenuOpen(false)
+    setSheet(null)
     setLastNames(game.players.map((p) => p.name))
     dispatch({ type: 'reset' })
   }
@@ -63,11 +64,14 @@ export default function App() {
 
   if (view.kind === 'entry') {
     const editing = view.editIndex !== undefined
+    const editRound = editing ? game.rounds[view.editIndex!] : undefined
+    // Beim Bearbeiten nur Spieler zeigen, die in dieser Runde dabei waren (später Hinzugekommene nicht)
+    const players = editRound ? game.players.filter((p) => editRound[p.id]) : game.players
     return (
       <RoundEntry
-        players={game.players}
+        players={players}
         roundNumber={editing ? view.editIndex! + 1 : game.rounds.length + 1}
-        initial={editing ? game.rounds[view.editIndex!] : undefined}
+        initial={editRound}
         onCancel={back}
         onSave={(round) => {
           dispatch(editing ? { type: 'editRound', index: view.editIndex!, round } : { type: 'addRound', round })
@@ -84,15 +88,18 @@ export default function App() {
         onAddRound={() => setView({ kind: 'entry' })}
         onEditRound={(i) => setView({ kind: 'entry', editIndex: i })}
         onUndo={undo}
-        onOpenMenu={() => setMenuOpen(true)}
+        onOpenMenu={() => setSheet('menu')}
       />
 
-      {menuOpen && (
-        <Sheet title="Menü" onClose={() => setMenuOpen(false)}>
+      {sheet === 'players' && <PlayersSheet game={game} dispatch={dispatch} onClose={() => setSheet(null)} />}
+
+      {sheet === 'menu' && (
+        <Sheet title="Menü" onClose={() => setSheet(null)}>
           <div className="flex flex-col gap-2 pb-2">
+            <SheetButton onClick={() => setSheet('players')}>👥 Spieler bearbeiten</SheetButton>
             <SheetButton
               onClick={() => {
-                setMenuOpen(false)
+                setSheet(null)
                 setView({ kind: 'history' })
               }}
             >

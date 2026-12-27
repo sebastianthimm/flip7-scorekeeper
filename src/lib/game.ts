@@ -85,6 +85,10 @@ export type GameAction =
   | { type: 'undoRound' }
   | { type: 'rematch' }
   | { type: 'reset' }
+  | { type: 'addPlayer'; name: string }
+  | { type: 'renamePlayer'; id: string; name: string }
+  | { type: 'removePlayer'; id: string }
+  | { type: 'movePlayer'; id: string; dir: -1 | 1 }
 
 export function gameReducer(state: Game | null, action: GameAction): Game | null {
   switch (action.type) {
@@ -106,5 +110,28 @@ export function gameReducer(state: Game | null, action: GameAction): Game | null
       return { ...state, rounds: state.rounds.slice(0, -1) }
     case 'rematch':
       return { ...state, id: newId(), createdAt: Date.now(), rounds: [] }
+    case 'addPlayer': {
+      // Neue Spieler steigen mit 0 Punkten ein; für vergangene Runden gibt es keinen Eintrag
+      const name = action.name.trim()
+      if (!name) return state
+      return { ...state, players: [...state.players, { id: newId(), name }] }
+    }
+    case 'renamePlayer': {
+      const name = action.name.trim()
+      if (!name) return state
+      return { ...state, players: state.players.map((p) => (p.id === action.id ? { ...p, name } : p)) }
+    }
+    case 'removePlayer':
+      // Rundendaten bleiben erhalten, zählen aber nicht mehr (Spieler taucht nirgends mehr auf)
+      if (state.players.length <= 2) return state
+      return { ...state, players: state.players.filter((p) => p.id !== action.id) }
+    case 'movePlayer': {
+      const i = state.players.findIndex((p) => p.id === action.id)
+      const j = i + action.dir
+      if (i === -1 || j < 0 || j >= state.players.length) return state
+      const players = [...state.players]
+      ;[players[i], players[j]] = [players[j], players[i]]
+      return { ...state, players }
+    }
   }
 }
