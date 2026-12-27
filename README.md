@@ -3,7 +3,7 @@
 **An unofficial score tracker for the card game *Flip 7* – right on your phone.**
 Tap in the cards each player kept, and the app does the math: number cards, ×2, bonus cards, busts and the Flip 7 bonus. Installable, works offline, no account, no ads.
 
-**▶ Try it now: DEMO_URL**
+**▶ Try it now: https://flip7-qfhx.onrender.com**
 
 <p align="center">
   <img src="docs/screenshots/1-card-calculator.png" width="19%" alt="Card calculator" />
@@ -114,7 +114,7 @@ Unofficial fan project. Not affiliated with, endorsed or sponsored by The Op Gam
 **Inoffizieller Punkte-Zähler für das Kartenspiel *Flip 7*.**
 Karten antippen, die App rechnet: Zahlenkarten, ×2, Bonuskarten, Bust und Flip-7-Bonus. Als App auf dem Handy installierbar, funktioniert offline, ohne Konto und ohne Werbung. Alle Daten bleiben auf deinem Gerät.
 
-**▶ Direkt ausprobieren: DEMO_URL**
+**▶ Direkt ausprobieren: https://flip7-qfhx.onrender.com**
 
 **Installieren:** Link auf dem Handy öffnen → auf dem Startbildschirm der App **„Zum Startbildschirm hinzufügen“** tippen.
 
