@@ -46,7 +46,7 @@ Tap in the cards each player kept, and the app does the math: number cards, ×2,
 ## Install on your phone
 
 1. Open the demo link on your phone.
-2. Tap **„Zum Startbildschirm hinzufügen“** on the start screen.
+2. Tap **“Add to home screen”** on the app’s start screen (the label appears in your device language).
    - **Android (Chrome):** confirm the install dialog.
    - **iPhone (Safari):** Share button → *Add to Home Screen*.
 
