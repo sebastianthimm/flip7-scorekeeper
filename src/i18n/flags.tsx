@@ -51,6 +51,23 @@ export const FLAG_SVGS: Record<string, ReactNode> = {
       <rect y="10" width="30" height="10" fill="#FFD700" />
     </>
   ),
+  // Russisch: bewusst keine Landesflagge, sondern ein neutrales Sprachkürzel
+  ru: (
+    <>
+      <rect width="30" height="20" fill="#64748b" />
+      <text
+        x="15"
+        y="14.2"
+        textAnchor="middle"
+        fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        fontSize="11"
+        fontWeight="800"
+        fill="#fff"
+      >
+        RU
+      </text>
+    </>
+  ),
   pl: (
     <>
       <rect width="30" height="10" fill="#fff" />

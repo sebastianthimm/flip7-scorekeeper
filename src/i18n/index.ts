@@ -6,6 +6,7 @@ import { es } from './locales/es'
 import { fr } from './locales/fr'
 import { it } from './locales/it'
 import { pl } from './locales/pl'
+import { ru } from './locales/ru'
 import { uk } from './locales/uk'
 
 /**
@@ -21,6 +22,8 @@ export const LOCALES = {
   it: { name: 'Italiano', flag: '🇮🇹', intl: 'it-IT', messages: it },
   pl: { name: 'Polski', flag: '🇵🇱', intl: 'pl-PL', messages: pl },
   uk: { name: 'Українська', flag: '🇺🇦', intl: 'uk-UA', messages: uk },
+  // Bewusst ohne Landesflagge: neutrales Sprachkürzel (siehe flags.tsx)
+  ru: { name: 'Русский', flag: '🌐', intl: 'ru-RU', messages: ru },
 } satisfies Record<string, { name: string; flag: string; intl: string; messages: Messages }>
 
 export type Locale = keyof typeof LOCALES

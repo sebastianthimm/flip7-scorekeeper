@@ -13,9 +13,9 @@ Tap in the cards each player kept, and the app does the math: number cards, ×2,
   <img src="docs/screenshots/5-light-mode.png" width="19%" alt="Light mode" />
 </p>
 
-**Also in:** [🇩🇪 Deutsch](#de) · [🇫🇷 Français](#fr) · [🇪🇸 Español](#es) · [🇮🇹 Italiano](#it) · [🇵🇱 Polski](#pl) · [🇺🇦 Українська](#uk)
+**Also in:** [🇩🇪 Deutsch](#de) · [🇫🇷 Français](#fr) · [🇪🇸 Español](#es) · [🇮🇹 Italiano](#it) · [🇵🇱 Polski](#pl) · [🇺🇦 Українська](#uk) · [🌐 Русский](#ru)
 
-> 🌍 Available in **English, German, French, Spanish, Italian, Polish and Ukrainian** (follows your device language, switchable with one tap). [Add your language](#add-a-language) – it's a single file.
+> 🌍 Available in **English, German, French, Spanish, Italian, Polish, Ukrainian and Russian** (follows your device language, switchable with one tap). [Add your language](#add-a-language) – it's a single file.
 
 ## Features
 
@@ -26,7 +26,7 @@ Tap in the cards each player kept, and the app does the math: number cards, ×2,
 - **Score chart** – everyone's progress over the rounds, with tap-to-inspect tooltips.
 - **History & stats** – finished games are saved: wins, win rate, average per round, busts, Flip 7s, best round, best game.
 - **Players mid-game** – add, rename, remove or reorder players during a game.
-- **Multilingual** – 7 languages built in (EN, DE, FR, ES, IT, PL, UK), auto-detected from your device; easy to add more.
+- **Multilingual** – 8 languages built in (EN, DE, FR, ES, IT, PL, UK, RU), auto-detected from your device; easy to add more.
 - **Dark / light / system theme**, optional **haptic feedback** (Android).
 - **Install to home screen** – full-screen app with its own icon; one tap on Android, step-by-step guide on iPhone.
 - **Private by design** – everything is stored locally in your browser. No server, no tracking.
@@ -123,7 +123,7 @@ Karten antippen, die App rechnet: Zahlenkarten, ×2, Bonuskarten, Bust und Flip-
 
 **Installieren:** Link auf dem Handy öffnen → auf dem Startbildschirm der App **„Zum Startbildschirm hinzufügen“** tippen.
 
-**Funktionen:** Karten-Rechner oder direkte Zahleneingabe · Rangliste und Rundentabelle · Runden korrigieren · Sieger-Erkennung · Punkte-Diagramm · Verlauf und Spielerstatistik · Spieler während des Spiels bearbeiten · 7 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Italienisch, Polnisch, Ukrainisch (folgt der Gerätesprache) · Dunkel/Hell · Vibration (Android, abschaltbar).
+**Funktionen:** Karten-Rechner oder direkte Zahleneingabe · Rangliste und Rundentabelle · Runden korrigieren · Sieger-Erkennung · Punkte-Diagramm · Verlauf und Spielerstatistik · Spieler während des Spiels bearbeiten · 8 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Italienisch, Polnisch, Ukrainisch, Russisch (folgt der Gerätesprache) · Dunkel/Hell · Vibration (Android, abschaltbar).
 
 Inoffizielles Fan-Projekt, nicht verbunden mit The Op Games. Zum Spielen brauchst du das echte Kartenspiel.
 
@@ -138,7 +138,7 @@ Touche les cartes, l’app calcule : cartes Nombre, ×2, cartes Modificateur, Bu
 
 **Installer :** ouvre le lien sur ton téléphone → sur l’écran de départ de l’app, touche **« Ajouter à l’écran d’accueil »**.
 
-**Fonctions :** calculateur de cartes ou saisie directe · classement et tableau des manches · correction des manches · détection du vainqueur · graphique des scores · historique et statistiques par joueur · modification des joueurs en cours de partie · 7 langues (suit la langue de l’appareil) · thème sombre/clair · vibration (Android, désactivable).
+**Fonctions :** calculateur de cartes ou saisie directe · classement et tableau des manches · correction des manches · détection du vainqueur · graphique des scores · historique et statistiques par joueur · modification des joueurs en cours de partie · 8 langues (suit la langue de l’appareil) · thème sombre/clair · vibration (Android, désactivable).
 
 Projet de fan non officiel, sans lien avec The Op Games. Pour jouer, il te faut le vrai jeu de cartes.
 
@@ -153,7 +153,7 @@ Toca las cartas y la app hace las cuentas: cartas de número, ×2, cartas modifi
 
 **Instalar:** abre el enlace en tu móvil → en la pantalla de inicio de la app, toca **«Añadir a la pantalla de inicio»**.
 
-**Funciones:** calculadora de cartas o entrada directa · clasificación y tabla de rondas · corregir rondas · detección del ganador · gráfico de puntos · historial y estadísticas por jugador · editar jugadores durante la partida · 7 idiomas (sigue el idioma del dispositivo) · tema oscuro/claro · vibración (Android, desactivable).
+**Funciones:** calculadora de cartas o entrada directa · clasificación y tabla de rondas · corregir rondas · detección del ganador · gráfico de puntos · historial y estadísticas por jugador · editar jugadores durante la partida · 8 idiomas (sigue el idioma del dispositivo) · tema oscuro/claro · vibración (Android, desactivable).
 
 Proyecto de fans no oficial, sin relación con The Op Games. Para jugar necesitas el juego de cartas real.
 
@@ -168,7 +168,7 @@ Tocca le carte e l’app fa i conti: carte numero, ×2, carte modificatore, Bust
 
 **Installare:** apri il link sul telefono → nella schermata iniziale dell’app tocca **«Aggiungi alla schermata Home»**.
 
-**Funzioni:** calcolatore delle carte o inserimento diretto · classifica e tabella dei round · correzione dei round · rilevamento del vincitore · grafico dei punti · cronologia e statistiche per giocatore · modifica dei giocatori durante la partita · 7 lingue (segue la lingua del dispositivo) · tema scuro/chiaro · vibrazione (Android, disattivabile).
+**Funzioni:** calcolatore delle carte o inserimento diretto · classifica e tabella dei round · correzione dei round · rilevamento del vincitore · grafico dei punti · cronologia e statistiche per giocatore · modifica dei giocatori durante la partita · 8 lingue (segue la lingua del dispositivo) · tema scuro/chiaro · vibrazione (Android, disattivabile).
 
 Progetto amatoriale non ufficiale, non affiliato a The Op Games. Per giocare serve il vero gioco di carte.
 
@@ -183,7 +183,7 @@ Dotknij kart, a aplikacja wszystko policzy: karty z liczbami, ×2, karty modyfik
 
 **Instalacja:** otwórz link na telefonie → na ekranie startowym aplikacji dotknij **„Dodaj do ekranu głównego”**.
 
-**Funkcje:** kalkulator kart lub bezpośrednie wpisywanie · ranking i tabela rund · poprawianie rund · wyłanianie zwycięzcy · wykres punktów · historia i statystyki graczy · edycja graczy w trakcie gry · 7 języków (zgodnie z językiem urządzenia) · motyw ciemny/jasny · wibracje (Android, można wyłączyć).
+**Funkcje:** kalkulator kart lub bezpośrednie wpisywanie · ranking i tabela rund · poprawianie rund · wyłanianie zwycięzcy · wykres punktów · historia i statystyki graczy · edycja graczy w trakcie gry · 8 języków (zgodnie z językiem urządzenia) · motyw ciemny/jasny · wibracje (Android, można wyłączyć).
 
 Nieoficjalny projekt fanowski, niezwiązany z The Op Games. Do gry potrzebujesz prawdziwej gry karcianej.
 
@@ -198,6 +198,21 @@ Nieoficjalny projekt fanowski, niezwiązany z The Op Games. Do gry potrzebujesz 
 
 **Встановлення:** відкрийте посилання на телефоні → на стартовому екрані застосунку торкніться **«Додати на головний екран»**.
 
-**Можливості:** калькулятор карт або пряме введення · рейтинг і таблиця раундів · виправлення раундів · визначення переможця · графік очок · історія та статистика гравців · редагування гравців під час гри · 7 мов (за мовою пристрою) · темна/світла тема · вібрація (Android, можна вимкнути).
+**Можливості:** калькулятор карт або пряме введення · рейтинг і таблиця раундів · виправлення раундів · визначення переможця · графік очок · історія та статистика гравців · редагування гравців під час гри · 8 мов (за мовою пристрою) · темна/світла тема · вібрація (Android, можна вимкнути).
 
 Неофіційний фанатський проєкт, не пов’язаний з The Op Games. Для гри потрібна справжня карткова гра.
+
+<a id="ru"></a>
+
+## 🌐 Русский
+
+**Неофициальный счётчик очков для карточной игры *Flip 7*.**
+Нажимайте на карты – приложение всё посчитает: карты с числами, ×2, карты-модификаторы, Bust и бонус Flip 7. Устанавливается на телефон как приложение, работает офлайн, без аккаунта и без рекламы. Все данные остаются на вашем устройстве.
+
+**▶ Попробовать сейчас: https://flip7-qfhx.onrender.com**
+
+**Установка:** откройте ссылку на телефоне → на стартовом экране приложения нажмите **«Добавить на главный экран»**.
+
+**Возможности:** калькулятор карт или прямой ввод · рейтинг и таблица раундов · исправление раундов · определение победителя · график очков · история и статистика игроков · изменение состава во время игры · 8 языков (по языку устройства) · тёмная/светлая тема · вибрация (Android, можно отключить).
+
+Неофициальный фанатский проект, не связанный с The Op Games. Для игры нужна настоящая карточная игра.

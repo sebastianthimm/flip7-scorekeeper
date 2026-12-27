@@ -68,6 +68,17 @@ describe('createTranslator', () => {
     expect(uk('history.gameMeta', { count: 21, target: 200 })).toBe('21 раунд · Ціль 200')
   })
 
+  it('Russisch: drei Pluralformen (1 / 2–4 / 5+)', () => {
+    const ru = t('ru')
+    expect(ru('history.gameMeta', { count: 1, target: 200 })).toBe('1 раунд · Цель 200')
+    expect(ru('history.gameMeta', { count: 2, target: 200 })).toBe('2 раунда · Цель 200')
+    expect(ru('history.gameMeta', { count: 7, target: 200 })).toBe('7 раундов · Цель 200')
+  })
+
+  it('Russisch steht als letzte Sprache in der Auswahl', () => {
+    expect(Object.keys(LOCALES).at(-1)).toBe('ru')
+  })
+
   it('Französisch: 0 und 1 sind Singular', () => {
     expect(t('fr')('stats.winsOf', { count: 1 })).toBe('sur 1 partie gagnée')
     expect(t('fr')('stats.winsOf', { count: 3 })).toBe('sur 3 parties gagnées')
@@ -92,6 +103,7 @@ describe('detectLocale', () => {
     expect(detectLocale(['fr-CA'])).toBe('fr')
     expect(detectLocale(['it-CH'])).toBe('it')
     expect(detectLocale(['uk-UA'])).toBe('uk')
+    expect(detectLocale(['ru-RU'])).toBe('ru')
   })
 
   it('fällt auf Englisch zurück', () => {
