@@ -10,6 +10,7 @@ interface Props {
   onBack: () => void
   onDeleteGame: (id: string) => void
   onClearHistory: () => void
+  onDeletePlayer: (key: string) => void
 }
 
 const formatDate = (ts: number) =>
@@ -24,7 +25,7 @@ const formatDate = (ts: number) =>
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
 
-export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory }: Props) {
+export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory, onDeletePlayer }: Props) {
   const [tab, setTab] = useState<'stats' | 'games'>('stats')
   const [openId, setOpenId] = useState<string | null>(null)
 
@@ -77,7 +78,7 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory }:
           Sobald ein Spiel einen Sieger hat, taucht es hier auf.
         </p>
       ) : tab === 'stats' ? (
-        <StatsView history={history} />
+        <StatsView history={history} onDeletePlayer={onDeletePlayer} />
       ) : (
         <>
           <ul className="flex flex-col gap-2">
@@ -92,7 +93,7 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory }:
                       className="w-full rounded-2xl bg-slate-800/80 px-4 py-3 text-left hover:bg-slate-800"
                     >
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-lg font-bold">🏆 {winner?.name ?? '?'}</span>
+                        <span className="text-lg font-bold">🏆 {winner?.name ?? '(gelöscht)'}</span>
                         <span className="text-xs text-slate-400">{formatDate(g.finishedAt)}</span>
                       </div>
                       <p className="mt-1 truncate text-sm text-slate-400">
@@ -101,7 +102,7 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory }:
                           .join(' · ')}
                       </p>
                       <p className="text-xs text-slate-500">
-                        {g.rounds.length} Runden · Ziel {g.target}
+                        {g.rounds.length} {g.rounds.length === 1 ? 'Runde' : 'Runden'} · Ziel {g.target}
                       </p>
                     </button>
                   </li>
@@ -123,7 +124,13 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory }:
   )
 }
 
-function StatsView({ history }: { history: ArchivedGame[] }) {
+function StatsView({
+  history,
+  onDeletePlayer,
+}: {
+  history: ArchivedGame[]
+  onDeletePlayer: (key: string) => void
+}) {
   const stats = playerStats(history)
   const rec = records(history)
 
@@ -138,7 +145,7 @@ function StatsView({ history }: { history: ArchivedGame[] }) {
 
       <ol className="flex flex-col gap-2">
         {stats.map((s, i) => (
-          <li key={s.name} className="rounded-2xl bg-slate-800/80 px-4 py-3">
+          <li key={s.key} className="rounded-2xl bg-slate-800/80 px-4 py-3">
             <div className="flex items-center gap-3">
               <span className="w-6 text-center text-lg font-bold text-slate-400">{i === 0 ? '👑' : i + 1}</span>
               <span className="flex-1 truncate text-lg font-semibold">{s.name}</span>
@@ -155,6 +162,22 @@ function StatsView({ history }: { history: ArchivedGame[] }) {
               <Stat label="Flip 7" value={`${s.flip7s}×`} />
               <Stat label="Bestes Spiel" value={s.bestGame} />
             </dl>
+            <div className="mt-2 flex justify-end">
+              <button
+                onClick={() => {
+                  const msg =
+                    `${s.name} aus dem Verlauf löschen?\n\n` +
+                    `${s.name} wird aus ${s.games === 1 ? '1 Spiel' : `${s.games} Spielen`} entfernt` +
+                    '.' +
+                    (s.wins ? `\nGewonnene Spiele bleiben erhalten, als Sieger steht dort „(gelöscht)“.` : '') +
+                    '\nDas kann nicht rückgängig gemacht werden.'
+                  if (confirm(msg)) onDeletePlayer(s.key)
+                }}
+                className="rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:text-rose-400"
+              >
+                🗑 Aus Verlauf löschen
+              </button>
+            </div>
           </li>
         ))}
       </ol>
@@ -195,10 +218,16 @@ function GameDetail({ game, onBack, onDelete }: { game: ArchivedGame; onBack: ()
         <div>
           <h1 className="text-xl font-black">Spiel vom {new Date(game.finishedAt).toLocaleDateString('de-DE')}</h1>
           <p className="text-sm text-slate-400">
-            {game.rounds.length} Runden · Ziel {game.target}
+            {game.rounds.length} {game.rounds.length === 1 ? 'Runde' : 'Runden'} · Ziel {game.target}
           </p>
         </div>
       </header>
+
+      {!game.players.some((p) => p.id === game.winnerId) && (
+        <p className="mb-3 rounded-xl bg-slate-800 px-4 py-2 text-sm text-slate-400">
+          🏆 Der Sieger dieses Spiels wurde aus dem Verlauf gelöscht.
+        </p>
+      )}
 
       <ol className="flex flex-col gap-2">
         {ranked.map(({ player, total }, i) => (

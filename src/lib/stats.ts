@@ -1,7 +1,9 @@
 import { totalFor } from './game'
-import type { ArchivedGame } from './history'
+import { playerKey, type ArchivedGame } from './history'
 
 export interface PlayerStats {
+  /** Schlüssel zum Zusammenfassen über Spiele (Name ohne Groß-/Kleinschreibung) */
+  key: string
   /** Anzeigename (zuletzt verwendete Schreibweise) */
   name: string
   games: number
@@ -15,9 +17,6 @@ export interface PlayerStats {
   bestGame: number
 }
 
-/** Spieler werden über ihren Namen (ohne Groß-/Kleinschreibung) über Spiele hinweg zusammengefasst */
-export const playerKey = (name: string) => name.trim().toLocaleLowerCase('de')
-
 export function playerStats(history: ArchivedGame[]): PlayerStats[] {
   const byKey = new Map<string, PlayerStats>()
   const sorted = [...history].sort((a, b) => a.finishedAt - b.finishedAt)
@@ -27,7 +26,7 @@ export function playerStats(history: ArchivedGame[]): PlayerStats[] {
       const key = playerKey(player.name)
       const s =
         byKey.get(key) ??
-        ({ name: player.name, games: 0, wins: 0, rounds: 0, points: 0, avgPerRound: 0, busts: 0, flip7s: 0, bestRound: 0, bestGame: 0 } satisfies PlayerStats)
+        ({ key, name: player.name, games: 0, wins: 0, rounds: 0, points: 0, avgPerRound: 0, busts: 0, flip7s: 0, bestRound: 0, bestGame: 0 } satisfies PlayerStats)
       s.name = player.name
       s.games++
       if (game.winnerId === player.id) s.wins++

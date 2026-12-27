@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createGame, gameReducer, type Game, type PlayerRoundScore, type Round } from './game'
-import { syncHistory, type ArchivedGame } from './history'
+import { removePlayerFromHistory, syncHistory, type ArchivedGame } from './history'
 import { playerStats, records } from './stats'
 
 const s = (points: number, extra: Partial<PlayerRoundScore> = {}): PlayerRoundScore => ({
@@ -73,5 +73,33 @@ describe('playerStats', () => {
       bestRound: { name: 'Ben', points: 110 },
       bestGame: { name: 'Anna', points: 110 },
     })
+  })
+})
+
+describe('removePlayerFromHistory', () => {
+  const archive = (game: Game, finishedAt: number) => syncHistory([], game, finishedAt)[0]
+  const g1 = play(createGame(['Anna', 'Ben', 'Clara'], 100), [s(120), s(10), s(20)])
+  const g2 = play(createGame(['Ben', 'Clara'], 100), [s(110), s(5)])
+  const history = [archive(g1, 1), archive(g2, 2)]
+
+  it('entfernt Spieler (Name ohne Groß-/Kleinschreibung) aus allen Spielen samt Rundenwerten', () => {
+    const h = removePlayerFromHistory(history, 'clara')
+    expect(h.every((g) => g.players.every((p) => p.name !== 'Clara'))).toBe(true)
+    const claraId = g1.players[2].id
+    expect(h[0].rounds[0][claraId]).toBeUndefined()
+    expect(playerStats(h).map((x) => x.name).sort()).toEqual(['Anna', 'Ben'])
+  })
+
+  it('Siege anderer bleiben, gelöschter Sieger wird nicht ersetzt', () => {
+    const h = removePlayerFromHistory(history, 'anna')
+    expect(h[0].winnerId).toBe(g1.players[0].id)
+    expect(playerStats(h).find((x) => x.name === 'Ben')!.wins).toBe(1)
+  })
+
+  it('Spiele ohne verbleibende Spieler fallen weg, unbeteiligte bleiben unverändert', () => {
+    const solo = archive(play(createGame(['Zoe', 'zoe '], 50), [s(60), s(0)]), 3)
+    const h = removePlayerFromHistory([...history, solo], 'zoe')
+    expect(h).toHaveLength(2)
+    expect(h[1]).toBe(history[1])
   })
 })

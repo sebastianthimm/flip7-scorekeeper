@@ -8,6 +8,28 @@ export interface ArchivedGame extends Game {
 
 const KEY = 'flip7.history.v1'
 
+/** Spieler werden über ihren Namen (ohne Groß-/Kleinschreibung) über Spiele hinweg zusammengefasst */
+export const playerKey = (name: string) => name.trim().toLocaleLowerCase('de')
+
+/**
+ * Entfernt einen Spieler (per Namensschlüssel) aus allen gespeicherten Spielen, inkl. seiner Rundenwerte.
+ * Hat er ein Spiel gewonnen, bleibt winnerId stehen (Sieg wird nicht umverteilt).
+ * Spiele ohne verbleibende Spieler fallen weg.
+ */
+export function removePlayerFromHistory(history: ArchivedGame[], key: string): ArchivedGame[] {
+  return history
+    .map((game) => {
+      const removed = new Set(game.players.filter((p) => playerKey(p.name) === key).map((p) => p.id))
+      if (removed.size === 0) return game
+      return {
+        ...game,
+        players: game.players.filter((p) => !removed.has(p.id)),
+        rounds: game.rounds.map((r) => Object.fromEntries(Object.entries(r).filter(([id]) => !removed.has(id)))),
+      }
+    })
+    .filter((game) => game.players.length > 0)
+}
+
 export function loadHistory(): ArchivedGame[] {
   try {
     const raw = localStorage.getItem(KEY)

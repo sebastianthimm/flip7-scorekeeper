@@ -18,7 +18,7 @@ export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo, onOpe
         <div className="py-10 text-center">
           <div className="text-7xl">🏆</div>
           <h1 className="mt-4 text-4xl font-black text-accent">{winner.name}</h1>
-          <p className="mt-1 text-lg text-slate-300">gewinnt nach {game.rounds.length} Runden!</p>
+          <p className="mt-1 text-lg text-slate-300">gewinnt nach {game.rounds.length} {game.rounds.length === 1 ? 'Runde' : 'Runden'}!</p>
         </div>
 
         <ol className="flex flex-col gap-2">

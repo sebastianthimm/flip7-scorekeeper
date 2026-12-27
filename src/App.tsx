@@ -65,6 +65,7 @@ export default function App() {
         onBack={back}
         onDeleteGame={(id) => dispatch({ type: 'deleteArchived', id })}
         onClearHistory={() => dispatch({ type: 'clearHistory' })}
+        onDeletePlayer={(key) => dispatch({ type: 'deleteHistoryPlayer', key })}
       />
     )
   } else if (!game) {

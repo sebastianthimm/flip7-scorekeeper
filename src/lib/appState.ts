@@ -1,5 +1,5 @@
 import { gameReducer, type Game, type GameAction } from './game'
-import { loadHistory, syncHistory, type ArchivedGame } from './history'
+import { loadHistory, removePlayerFromHistory, syncHistory, type ArchivedGame } from './history'
 import { loadGame } from './storage'
 
 export interface AppState {
@@ -7,12 +7,18 @@ export interface AppState {
   history: ArchivedGame[]
 }
 
-export type AppAction = GameAction | { type: 'deleteArchived'; id: string } | { type: 'clearHistory' }
+export type AppAction =
+  | GameAction
+  | { type: 'deleteArchived'; id: string }
+  | { type: 'deleteHistoryPlayer'; key: string }
+  | { type: 'clearHistory' }
 
 export function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'deleteArchived':
       return { ...state, history: state.history.filter((g) => g.id !== action.id) }
+    case 'deleteHistoryPlayer':
+      return { ...state, history: removePlayerFromHistory(state.history, action.key) }
     case 'clearHistory':
       return { ...state, history: [] }
     default: {
