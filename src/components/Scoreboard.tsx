@@ -1,14 +1,15 @@
 import { gameStatus, ranking, type Game } from '../lib/game'
+import { RoundTable } from './RoundTable'
 
 interface Props {
   game: Game
   onAddRound: () => void
   onEditRound: (index: number) => void
   onUndo: () => void
-  onNewGame: () => void
+  onOpenMenu: () => void
 }
 
-export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onNewGame }: Props) {
+export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }: Props) {
   const ranked = ranking(game)
   const status = gameStatus(game)
   const leaderTotal = ranked[0]?.total ?? 0
@@ -22,10 +23,11 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onNewGame }:
           <p className="text-sm text-slate-400">Ziel: {game.target} Punkte</p>
         </div>
         <button
-          onClick={onNewGame}
-          className="rounded-xl bg-slate-800 px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-700"
+          onClick={onOpenMenu}
+          aria-label="Menü"
+          className="rounded-xl bg-slate-800 px-4 py-2 text-lg font-semibold text-slate-300 hover:bg-slate-700"
         >
-          Neues Spiel
+          ☰
         </button>
       </header>
 
@@ -67,45 +69,7 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onNewGame }:
               ↶ Letzte Runde löschen
             </button>
           </div>
-          <div className="overflow-x-auto rounded-2xl bg-slate-900">
-            <table className="w-full text-center tabular-nums">
-              <thead>
-                <tr className="text-slate-400">
-                  <th className="sticky left-0 bg-slate-900 px-3 py-2 text-left font-semibold">Spieler</th>
-                  {game.rounds.map((_, i) => (
-                    <th key={i} className="px-1 py-1">
-                      <button
-                        onClick={() => onEditRound(i)}
-                        title="Runde bearbeiten"
-                        className="min-w-10 rounded-lg px-2 py-1 font-semibold hover:bg-slate-800 hover:text-amber-400"
-                      >
-                        R{i + 1}
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {game.players.map((p) => (
-                  <tr key={p.id} className="border-t border-slate-800">
-                    <td className="sticky left-0 max-w-28 truncate bg-slate-900 px-3 py-2 text-left">{p.name}</td>
-                    {game.rounds.map((r, i) => {
-                      const s = r[p.id]
-                      return (
-                        <td key={i} className="px-2 py-2">
-                          {s?.busted ? (
-                            <span className="text-rose-400">✗</span>
-                          ) : (
-                            <span className={s?.flip7 ? 'font-bold text-amber-400' : ''}>{s?.points ?? 0}</span>
-                          )}
-                        </td>
-                      )
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <RoundTable game={game} onEditRound={onEditRound} />
           <p className="mt-2 text-xs text-slate-500">Tippe auf eine Runde (R1, R2 …), um sie zu korrigieren.</p>
         </section>
       )}

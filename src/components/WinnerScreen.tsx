@@ -6,9 +6,10 @@ interface Props {
   onRematch: () => void
   onNewGame: () => void
   onUndo: () => void
+  onOpenHistory: () => void
 }
 
-export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo }: Props) {
+export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo, onOpenHistory }: Props) {
   const ranked = ranking(game)
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/95 backdrop-blur">
@@ -43,6 +44,9 @@ export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo }: Pro
           </button>
           <button onClick={onNewGame} className="w-full rounded-2xl bg-slate-800 py-4 text-lg font-bold">
             Neues Spiel
+          </button>
+          <button onClick={onOpenHistory} className="w-full rounded-2xl bg-slate-800 py-4 text-lg font-bold">
+            📊 Statistik ansehen
           </button>
           <button onClick={onUndo} className="w-full py-3 text-sm font-semibold text-slate-400">
             ↶ Letzte Runde korrigieren

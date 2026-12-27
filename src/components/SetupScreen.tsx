@@ -4,9 +4,10 @@ import { DEFAULT_TARGET } from '../lib/scoring'
 interface Props {
   initialNames?: string[]
   onStart: (names: string[], target: number) => void
+  onOpenHistory: () => void
 }
 
-export function SetupScreen({ initialNames, onStart }: Props) {
+export function SetupScreen({ initialNames, onStart, onOpenHistory }: Props) {
   const [names, setNames] = useState<string[]>(initialNames?.length ? initialNames : ['', '', ''])
   const [target, setTarget] = useState(DEFAULT_TARGET)
 
@@ -121,6 +122,13 @@ export function SetupScreen({ initialNames, onStart }: Props) {
             Spiel starten
           </button>
           {!canStart && <p className="mt-2 text-center text-sm text-slate-500">Mindestens 2 Spieler eintragen</p>}
+          <button
+            type="button"
+            onClick={onOpenHistory}
+            className="mt-3 w-full rounded-2xl py-3 font-semibold text-slate-400 hover:text-slate-200"
+          >
+            📊 Verlauf & Statistik
+          </button>
         </div>
       </form>
     </div>
