@@ -5,9 +5,10 @@ interface Props {
   initialNames?: string[]
   onStart: (names: string[], target: number) => void
   onOpenHistory: () => void
+  onOpenSettings: () => void
 }
 
-export function SetupScreen({ initialNames, onStart, onOpenHistory }: Props) {
+export function SetupScreen({ initialNames, onStart, onOpenHistory, onOpenSettings }: Props) {
   const [names, setNames] = useState<string[]>(initialNames?.length ? initialNames : ['', '', ''])
   const [target, setTarget] = useState(DEFAULT_TARGET)
 
@@ -29,7 +30,7 @@ export function SetupScreen({ initialNames, onStart, onOpenHistory }: Props) {
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 safe-top safe-bottom">
       <header className="py-6 text-center">
         <h1 className="text-4xl font-black tracking-tight">
-          Flip <span className="text-amber-400">7</span>
+          Flip <span className="text-accent">7</span>
         </h1>
         <p className="mt-1 text-slate-400">Punkte-Zähler</p>
       </header>
@@ -89,7 +90,7 @@ export function SetupScreen({ initialNames, onStart, onOpenHistory }: Props) {
           <button
             type="button"
             onClick={() => setNames((ns) => [...ns, ''])}
-            className="mt-3 w-full rounded-xl border-2 border-dashed border-slate-700 py-3 font-semibold text-slate-300 hover:border-amber-400 hover:text-amber-400"
+            className="mt-3 w-full rounded-xl border-2 border-dashed border-slate-700 py-3 font-semibold text-slate-300 hover:border-amber-400 hover:text-accent"
           >
             + Spieler hinzufügen
           </button>
@@ -104,7 +105,7 @@ export function SetupScreen({ initialNames, onStart, onOpenHistory }: Props) {
                 type="button"
                 onClick={() => setTarget(t)}
                 className={`flex-1 rounded-xl py-3 text-lg font-bold ${
-                  target === t ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'
+                  target === t ? 'bg-amber-400 text-ink' : 'bg-slate-800 text-slate-300'
                 }`}
               >
                 {t}
@@ -117,18 +118,27 @@ export function SetupScreen({ initialNames, onStart, onOpenHistory }: Props) {
           <button
             type="submit"
             disabled={!canStart}
-            className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-slate-950 shadow-lg shadow-amber-400/20 disabled:bg-slate-700 disabled:text-slate-500 disabled:shadow-none"
+            className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-ink shadow-lg shadow-amber-400/20 disabled:bg-slate-700 disabled:text-slate-500 disabled:shadow-none"
           >
             Spiel starten
           </button>
           {!canStart && <p className="mt-2 text-center text-sm text-slate-500">Mindestens 2 Spieler eintragen</p>}
-          <button
-            type="button"
-            onClick={onOpenHistory}
-            className="mt-3 w-full rounded-2xl py-3 font-semibold text-slate-400 hover:text-slate-200"
-          >
-            📊 Verlauf & Statistik
-          </button>
+          <div className="mt-3 flex">
+            <button
+              type="button"
+              onClick={onOpenHistory}
+              className="flex-1 rounded-2xl py-3 font-semibold text-slate-400 hover:text-slate-200"
+            >
+              📊 Verlauf & Statistik
+            </button>
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className="flex-1 rounded-2xl py-3 font-semibold text-slate-400 hover:text-slate-200"
+            >
+              ⚙️ Einstellungen
+            </button>
+          </div>
         </div>
       </form>
     </div>

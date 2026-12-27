@@ -51,7 +51,7 @@ export function PlayersSheet({ game, dispatch, onClose }: Props) {
         <button
           type="submit"
           disabled={!newName.trim()}
-          className="rounded-xl bg-amber-400 px-4 font-bold text-slate-950 disabled:bg-slate-700 disabled:text-slate-500"
+          className="rounded-xl bg-amber-400 px-4 font-bold text-ink disabled:bg-slate-700 disabled:text-slate-500"
         >
           + Hinzufügen
         </button>

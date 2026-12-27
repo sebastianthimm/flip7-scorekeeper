@@ -17,7 +17,7 @@ export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo, onOpe
       <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 safe-top safe-bottom">
         <div className="py-10 text-center">
           <div className="text-7xl">🏆</div>
-          <h1 className="mt-4 text-4xl font-black text-amber-400">{winner.name}</h1>
+          <h1 className="mt-4 text-4xl font-black text-accent">{winner.name}</h1>
           <p className="mt-1 text-lg text-slate-300">gewinnt nach {game.rounds.length} Runden!</p>
         </div>
 
@@ -26,7 +26,7 @@ export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo, onOpe
             <li
               key={player.id}
               className={`flex items-center gap-3 rounded-2xl px-4 py-3 ${
-                i === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800'
+                i === 0 ? 'bg-amber-400 text-ink' : 'bg-slate-800'
               }`}
             >
               <span className="w-6 text-center font-bold">{i + 1}.</span>
@@ -43,7 +43,7 @@ export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo, onOpe
         <div className="mt-auto flex flex-col gap-2 pt-8">
           <button
             onClick={onRematch}
-            className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-slate-950"
+            className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-ink"
           >
             Nochmal mit gleichen Spielern
           </button>

@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 
 @theme {
+  /* Schrift auf farbigen Flächen (Akzent-Buttons) – in beiden Modi dunkel */
+  --color-ink: #020617;
+  /* Akzent als Textfarbe */
+  --color-accent: oklch(82.8% 0.189 84.429);
   --font-sans: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -38,4 +42,38 @@ button {
   --series-6: #0aac23;
   --series-7: #9887ef;
   --series-8: #eb6263;
+}
+
+/* ---------- Heller Modus ----------
+   Die Slate-Skala wird umgedreht, damit alle Komponenten ohne eigene light:-Klassen funktionieren.
+   Akzent-Textfarben werden für Kontrast auf hellem Grund abgedunkelt. */
+html.light {
+  color-scheme: light;
+  --color-slate-950: #f1f5f9; /* Seite */
+  --color-slate-900: #ffffff; /* Panels, Diagramm-Fläche */
+  --color-slate-800: #e2e8f0; /* Flächen, Buttons */
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-400: #475569; /* Sekundärtext */
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a; /* Haupttext */
+  --color-slate-50: #020617;
+  --color-white: #020617;
+
+  --color-accent: oklch(55.5% 0.163 48.998); /* amber-700 */
+  --color-rose-400: oklch(58.6% 0.253 17.585); /* rose-600 */
+  --color-emerald-300: oklch(50.8% 0.118 165.612); /* emerald-700 */
+  --color-fuchsia-300: oklch(51.8% 0.253 323.949); /* fuchsia-700 */
+
+  /* Diagramm-Farben, Hellmodus-Stufen (Direktbeschriftung + Tabelle als Kontrast-Ausgleich) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
 }

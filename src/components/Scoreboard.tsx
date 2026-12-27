@@ -33,7 +33,7 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
       </header>
 
       {status.kind === 'tie' && (
-        <div className="mb-3 rounded-xl bg-amber-400/15 px-4 py-3 text-amber-300">
+        <div className="mb-3 rounded-xl bg-amber-400/15 px-4 py-3 text-accent">
           Gleichstand an der Spitze ({status.leaders.map((p) => p.name).join(', ')}) – noch eine Runde!
         </div>
       )}
@@ -85,7 +85,7 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
       <div className="sticky bottom-0 mt-auto bg-gradient-to-t from-slate-950 via-slate-950 to-transparent pt-6 safe-bottom">
         <button
           onClick={onAddRound}
-          className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-slate-950 shadow-lg shadow-amber-400/20 active:scale-[0.99]"
+          className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-ink shadow-lg shadow-amber-400/20 active:scale-[0.99]"
         >
           Runde {roundNo} eintragen
         </button>

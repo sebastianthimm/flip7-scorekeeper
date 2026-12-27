@@ -84,7 +84,7 @@ export function ScoreChart({ game }: { game: Game }) {
               x2={M.left + PW}
               y1={y(t)}
               y2={y(t)}
-              stroke={t === 0 ? '#475569' : '#1e293b'}
+              stroke={t === 0 ? 'var(--color-slate-600)' : 'var(--color-slate-800)'}
               strokeWidth={1}
             />
             <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-slate-400 text-[10px] tabular-nums">
@@ -106,7 +106,7 @@ export function ScoreChart({ game }: { game: Game }) {
           x2={M.left + PW}
           y1={y(game.target)}
           y2={y(game.target)}
-          stroke="#94a3b8"
+          stroke="var(--color-slate-400)"
           strokeWidth={1}
           strokeDasharray="4 4"
         />
@@ -130,7 +130,7 @@ export function ScoreChart({ game }: { game: Game }) {
         {/* Endpunkte mit Oberflächen-Ring + Direktbeschriftung */}
         {series.map((s, i) => (
           <g key={s.player.id}>
-            <circle cx={x(n)} cy={y(s.values[n])} r={4} fill={s.color} stroke="#0f172a" strokeWidth={2} />
+            <circle cx={x(n)} cy={y(s.values[n])} r={4} fill={s.color} stroke="var(--color-slate-900)" strokeWidth={2} />
             {directLabels && (
               <text x={x(n) + 8} y={labelYs[i]} dy="0.32em" className="fill-slate-200 text-[11px] font-semibold">
                 {s.player.name.length > 8 ? `${s.player.name.slice(0, 7)}…` : s.player.name}
@@ -142,7 +142,7 @@ export function ScoreChart({ game }: { game: Game }) {
         {/* Fadenkreuz */}
         {hover !== null && (
           <g pointerEvents="none">
-            <line x1={x(hover)} x2={x(hover)} y1={M.top} y2={M.top + PH} stroke="#64748b" strokeWidth={1} />
+            <line x1={x(hover)} x2={x(hover)} y1={M.top} y2={M.top + PH} stroke="var(--color-slate-500)" strokeWidth={1} />
             {series.map((s) => (
               <circle
                 key={s.player.id}
@@ -150,7 +150,7 @@ export function ScoreChart({ game }: { game: Game }) {
                 cy={y(s.values[hover])}
                 r={4.5}
                 fill={s.color}
-                stroke="#0f172a"
+                stroke="var(--color-slate-900)"
                 strokeWidth={2}
               />
             ))}

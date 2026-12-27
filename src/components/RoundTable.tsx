@@ -19,7 +19,7 @@ export function RoundTable({ game, onEditRound }: Props) {
                   <button
                     onClick={() => onEditRound(i)}
                     title="Runde bearbeiten"
-                    className="min-w-10 rounded-lg px-2 py-1 font-semibold hover:bg-slate-800 hover:text-amber-400"
+                    className="min-w-10 rounded-lg px-2 py-1 font-semibold hover:bg-slate-800 hover:text-accent"
                   >
                     R{i + 1}
                   </button>
@@ -43,7 +43,7 @@ export function RoundTable({ game, onEditRound }: Props) {
                     ) : s.busted ? (
                       <span className="text-rose-400">✗</span>
                     ) : (
-                      <span className={s.flip7 ? 'font-bold text-amber-400' : ''}>{s.points}</span>
+                      <span className={s.flip7 ? 'font-bold text-accent' : ''}>{s.points}</span>
                     )}
                   </td>
                 )

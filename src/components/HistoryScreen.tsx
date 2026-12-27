@@ -205,7 +205,7 @@ function GameDetail({ game, onBack, onDelete }: { game: ArchivedGame; onBack: ()
           <li
             key={player.id}
             className={`flex items-center gap-3 rounded-2xl px-4 py-3 ${
-              player.id === game.winnerId ? 'bg-amber-400 text-slate-950' : 'bg-slate-800'
+              player.id === game.winnerId ? 'bg-amber-400 text-ink' : 'bg-slate-800'
             }`}
           >
             <span className="w-6 text-center font-bold">{player.id === game.winnerId ? '🏆' : `${i + 1}.`}</span>
