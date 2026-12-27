@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n'
 import { gameStatus, ranking, type Game } from '../lib/game'
 import { RoundTable } from './RoundTable'
 import { ScoreChart } from './ScoreChart'
@@ -15,17 +16,18 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
   const status = gameStatus(game)
   const leaderTotal = ranked[0]?.total ?? 0
   const roundNo = game.rounds.length + 1
+  const { t } = useI18n()
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 safe-top">
       <header className="flex items-center justify-between py-3">
         <div>
-          <h1 className="text-2xl font-black">Runde {roundNo}</h1>
-          <p className="text-sm text-slate-400">Ziel: {game.target} Punkte</p>
+          <h1 className="text-2xl font-black">{t('board.round', { n: roundNo })}</h1>
+          <p className="text-sm text-slate-400">{t('board.target', { target: game.target })}</p>
         </div>
         <button
           onClick={onOpenMenu}
-          aria-label="Menü"
+          aria-label={t('nav.menu')}
           className="rounded-xl bg-slate-800 px-4 py-2 text-lg font-semibold text-slate-300 hover:bg-slate-700"
         >
           ☰
@@ -34,7 +36,7 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
 
       {status.kind === 'tie' && (
         <div className="mb-3 rounded-xl bg-amber-400/15 px-4 py-3 text-accent">
-          Gleichstand an der Spitze ({status.leaders.map((p) => p.name).join(', ')}) – noch eine Runde!
+          {t('board.tie', { names: status.leaders.map((p) => p.name).join(', ') })}
         </div>
       )}
 
@@ -65,19 +67,19 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
       {game.rounds.length > 0 && (
         <section className="mt-6">
           <div className="mb-2 flex items-center justify-between">
-            <h2 className="text-sm font-semibold tracking-wide text-slate-400 uppercase">Runden</h2>
+            <h2 className="text-sm font-semibold tracking-wide text-slate-400 uppercase">{t('board.rounds')}</h2>
             <button onClick={onUndo} className="text-sm font-semibold text-slate-400 hover:text-rose-400">
-              ↶ Letzte Runde löschen
+              ↶ {t('board.undo')}
             </button>
           </div>
           <RoundTable game={game} onEditRound={onEditRound} />
-          <p className="mt-2 text-xs text-slate-500">Tippe auf eine Runde (R1, R2 …), um sie zu korrigieren.</p>
+          <p className="mt-2 text-xs text-slate-500">{t('board.editHint')}</p>
         </section>
       )}
 
       {game.rounds.length > 0 && (
         <section className="mt-6">
-          <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">Punkteverlauf</h2>
+          <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">{t('chart.title')}</h2>
           <ScoreChart game={game} />
         </section>
       )}
@@ -87,7 +89,7 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
           onClick={onAddRound}
           className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-ink shadow-lg shadow-amber-400/20 active:scale-[0.99]"
         >
-          Runde {roundNo} eintragen
+          {t('board.addRound', { n: roundNo })}
         </button>
       </div>
     </div>

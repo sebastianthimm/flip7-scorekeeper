@@ -1,12 +1,16 @@
+import type { LanguageSetting } from '../i18n'
+
 export type Theme = 'dark' | 'light' | 'system'
 
 export interface Settings {
   theme: Theme
   vibrate: boolean
+  /** 'auto' = Gerätesprache, sonst Englisch */
+  language: LanguageSetting
 }
 
 const KEY = 'flip7.settings.v1'
-const DEFAULTS: Settings = { theme: 'dark', vibrate: true }
+const DEFAULTS: Settings = { theme: 'dark', vibrate: true, language: 'auto' }
 
 function load(): Settings {
   try {

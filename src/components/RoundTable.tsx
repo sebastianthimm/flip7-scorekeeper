@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n'
 import type { Game } from '../lib/game'
 
 interface Props {
@@ -7,24 +8,25 @@ interface Props {
 }
 
 export function RoundTable({ game, onEditRound }: Props) {
+  const { t } = useI18n()
   return (
     <div className="overflow-x-auto rounded-2xl bg-slate-900">
       <table className="w-full text-center tabular-nums">
         <thead>
           <tr className="text-slate-400">
-            <th className="sticky left-0 bg-slate-900 px-3 py-2 text-left font-semibold">Spieler</th>
+            <th className="sticky left-0 bg-slate-900 px-3 py-2 text-left font-semibold">{t('table.player')}</th>
             {game.rounds.map((_, i) => (
               <th key={i} className="px-1 py-1">
                 {onEditRound ? (
                   <button
                     onClick={() => onEditRound(i)}
-                    title="Runde bearbeiten"
+                    title={t('table.editRound')}
                     className="min-w-10 rounded-lg px-2 py-1 font-semibold hover:bg-slate-800 hover:text-accent"
                   >
-                    R{i + 1}
+                    {t('round.short', { n: i + 1 })}
                   </button>
                 ) : (
-                  <span className="inline-block min-w-10 px-2 py-1 font-semibold">R{i + 1}</span>
+                  <span className="inline-block min-w-10 px-2 py-1 font-semibold">{t('round.short', { n: i + 1 })}</span>
                 )}
               </th>
             ))}

@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n'
 import { ranking, type Game, type Player } from '../lib/game'
 import { ScoreChart } from './ScoreChart'
 
@@ -12,13 +13,14 @@ interface Props {
 
 export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo, onOpenHistory }: Props) {
   const ranked = ranking(game)
+  const { t } = useI18n()
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/95 backdrop-blur">
       <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 safe-top safe-bottom">
         <div className="py-10 text-center">
           <div className="text-7xl">🏆</div>
           <h1 className="mt-4 text-4xl font-black text-accent">{winner.name}</h1>
-          <p className="mt-1 text-lg text-slate-300">gewinnt nach {game.rounds.length} {game.rounds.length === 1 ? 'Runde' : 'Runden'}!</p>
+          <p className="mt-1 text-lg text-slate-300">{t('winner.afterRounds', { count: game.rounds.length })}</p>
         </div>
 
         <ol className="flex flex-col gap-2">
@@ -45,16 +47,16 @@ export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo, onOpe
             onClick={onRematch}
             className="w-full rounded-2xl bg-amber-400 py-4 text-xl font-black text-ink"
           >
-            Nochmal mit gleichen Spielern
+            {t('winner.rematch')}
           </button>
           <button onClick={onNewGame} className="w-full rounded-2xl bg-slate-800 py-4 text-lg font-bold">
-            Neues Spiel
+            {t('winner.newGame')}
           </button>
           <button onClick={onOpenHistory} className="w-full rounded-2xl bg-slate-800 py-4 text-lg font-bold">
-            📊 Statistik ansehen
+            📊 {t('winner.viewStats')}
           </button>
           <button onClick={onUndo} className="w-full py-3 text-sm font-semibold text-slate-400">
-            ↶ Letzte Runde korrigieren
+            ↶ {t('winner.fixLastRound')}
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useI18n } from '../i18n'
 import { totalFor, type Game, type GameAction, type Player } from '../lib/game'
 import { Sheet } from './Sheet'
 
@@ -10,6 +11,7 @@ interface Props {
 
 export function PlayersSheet({ game, dispatch, onClose }: Props) {
   const [newName, setNewName] = useState('')
+  const { t } = useI18n()
   const canRemove = game.players.length > 2
 
   const add = () => {
@@ -19,7 +21,7 @@ export function PlayersSheet({ game, dispatch, onClose }: Props) {
   }
 
   return (
-    <Sheet title="Spieler bearbeiten" onClose={onClose}>
+    <Sheet title={t('players.title')} onClose={onClose}>
       <ul className="flex flex-col gap-2">
         {game.players.map((p, i) => (
           <PlayerRow
@@ -44,7 +46,7 @@ export function PlayersSheet({ game, dispatch, onClose }: Props) {
         <input
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
-          placeholder="Neuer Spieler"
+          placeholder={t('players.newPlaceholder')}
           autoCapitalize="words"
           className="min-w-0 flex-1 rounded-xl bg-slate-800 px-4 py-3 text-lg outline-none focus:ring-2 focus:ring-amber-400"
         />
@@ -53,13 +55,12 @@ export function PlayersSheet({ game, dispatch, onClose }: Props) {
           disabled={!newName.trim()}
           className="rounded-xl bg-amber-400 px-4 font-bold text-ink disabled:bg-slate-700 disabled:text-slate-500"
         >
-          + Hinzufügen
+          {t('players.add')}
         </button>
       </form>
 
       <p className="mt-3 pb-3 text-xs text-slate-500">
-        Neue Spieler starten mit 0 Punkten. Entfernte Spieler zählen nicht mehr für Rangliste und Sieg. Die
-        Reihenfolge bestimmt die Eingabe-Reihenfolge der Runden.
+        {t('players.hint')}
       </p>
     </Sheet>
   )
@@ -81,6 +82,7 @@ function PlayerRow({
   dispatch: (action: GameAction) => void
 }) {
   const [name, setName] = useState(player.name)
+  const { t } = useI18n()
 
   const commit = () => {
     if (name.trim() && name.trim() !== player.name) dispatch({ type: 'renamePlayer', id: player.id, name })
@@ -91,7 +93,7 @@ function PlayerRow({
     <li className="flex items-center gap-2">
       <div className="flex flex-col">
         <button
-          aria-label={`${player.name} nach oben`}
+          aria-label={t('players.moveUp', { name: player.name })}
           disabled={first}
           onClick={() => dispatch({ type: 'movePlayer', id: player.id, dir: -1 })}
           className="px-2 text-xs text-slate-400 disabled:opacity-20"
@@ -99,7 +101,7 @@ function PlayerRow({
           ▲
         </button>
         <button
-          aria-label={`${player.name} nach unten`}
+          aria-label={t('players.moveDown', { name: player.name })}
           disabled={last}
           onClick={() => dispatch({ type: 'movePlayer', id: player.id, dir: 1 })}
           className="px-2 text-xs text-slate-400 disabled:opacity-20"
@@ -109,7 +111,7 @@ function PlayerRow({
       </div>
       <input
         value={name}
-        aria-label="Name"
+        aria-label={t('players.name')}
         onChange={(e) => setName(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
@@ -117,10 +119,10 @@ function PlayerRow({
       />
       <span className="w-12 text-right font-bold text-slate-400 tabular-nums">{total}</span>
       <button
-        aria-label={`${player.name} entfernen`}
+        aria-label={t('players.remove', { name: player.name })}
         disabled={!canRemove}
         onClick={() => {
-          if (confirm(`${player.name} aus dem Spiel entfernen?${total ? ` (${total} Punkte gehen verloren)` : ''}`))
+          if (confirm(total ? t('players.confirmRemovePoints', { name: player.name, total }) : t('players.confirmRemove', { name: player.name })))
             dispatch({ type: 'removePlayer', id: player.id })
         }}
         className="rounded-lg px-3 py-3 text-slate-400 hover:text-rose-400 disabled:opacity-20"

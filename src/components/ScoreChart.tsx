@@ -1,4 +1,5 @@
 import { useState, type PointerEvent } from 'react'
+import { useI18n } from '../i18n'
 import { totalFor, type Game } from '../lib/game'
 
 /** Farbe folgt dem Spieler (Sitzplatz), nie dem Rang */
@@ -31,6 +32,7 @@ function spreadLabels(ys: number[]): number[] {
 
 export function ScoreChart({ game }: { game: Game }) {
   const [hover, setHover] = useState<number | null>(null)
+  const { t } = useI18n()
   const n = game.rounds.length
   if (n === 0) return null
 
@@ -74,7 +76,7 @@ export function ScoreChart({ game }: { game: Game }) {
         viewBox={`0 0 ${W} ${H}`}
         className="block w-full touch-pan-y select-none"
         role="img"
-        aria-label={`Punkteverlauf über ${n} Runden`}
+        aria-label={t('chart.aria', { count: n })}
       >
         {/* Gitter + Achse */}
         {ticks.map((t) => (
@@ -111,7 +113,7 @@ export function ScoreChart({ game }: { game: Game }) {
           strokeDasharray="4 4"
         />
         <text x={M.left + 4} y={y(game.target) - 4} className="fill-slate-400 text-[10px]">
-          Ziel {game.target}
+          {t('chart.target', { target: game.target })}
         </text>
 
         {/* Linien */}
@@ -175,7 +177,7 @@ export function ScoreChart({ game }: { game: Game }) {
           className="pointer-events-none absolute top-2 z-10 min-w-32 rounded-xl bg-slate-800/95 px-3 py-2 text-sm shadow-lg ring-1 ring-white/10"
           style={x(hover) / W > 0.5 ? { left: `${(M.left / W) * 100}%` } : { right: `${(right / W) * 100}%` }}
         >
-          <p className="mb-1 text-xs font-semibold text-slate-400">{hover === 0 ? 'Start' : `Nach Runde ${hover}`}</p>
+          <p className="mb-1 text-xs font-semibold text-slate-400">{hover === 0 ? t('chart.start') : t('chart.afterRound', { n: hover })}</p>
           {tooltipRows.map((r) => (
             <p key={r.player.id} className="flex items-center gap-2 tabular-nums">
               <span className="h-0.5 w-3 rounded-full" style={{ background: r.color }} />

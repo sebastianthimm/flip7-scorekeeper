@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useI18n } from '../i18n'
 import { ranking } from '../lib/game'
 import type { ArchivedGame } from '../lib/history'
 import { playerStats, records } from '../lib/stats'
@@ -13,21 +14,21 @@ interface Props {
   onDeletePlayer: (key: string) => void
 }
 
-const formatDate = (ts: number) =>
-  new Date(ts).toLocaleString('de-DE', {
-    weekday: 'short',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-
-const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
+const DATE_TIME: Intl.DateTimeFormatOptions = {
+  weekday: 'short',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+}
+const DATE_ONLY: Intl.DateTimeFormatOptions = { day: '2-digit', month: '2-digit', year: 'numeric' }
+const ratio = (a: number, b: number) => (b ? a / b : 0)
 
 export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory, onDeletePlayer }: Props) {
   const [tab, setTab] = useState<'stats' | 'games'>('stats')
   const [openId, setOpenId] = useState<string | null>(null)
+  const { t, formatDate } = useI18n()
 
   const open = history.find((g) => g.id === openId)
   if (open) {
@@ -36,7 +37,7 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory, o
         game={open}
         onBack={() => setOpenId(null)}
         onDelete={() => {
-          if (confirm('Dieses Spiel aus dem Verlauf löschen?')) {
+          if (confirm(t('history.confirmDeleteGame'))) {
             onDeleteGame(open.id)
             setOpenId(null)
           }
@@ -49,16 +50,16 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory, o
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 safe-top safe-bottom">
       <header className="flex items-center gap-2 py-3">
         <button onClick={onBack} className="rounded-xl px-2 py-2 font-semibold text-slate-400 hover:text-slate-200">
-          ← Zurück
+          ← {t('common.back')}
         </button>
-        <h1 className="text-xl font-black">Verlauf & Statistik</h1>
+        <h1 className="text-xl font-black">{t('nav.history')}</h1>
       </header>
 
       <div className="mb-4 flex rounded-xl bg-slate-800 p-1 font-semibold">
         {(
           [
-            ['stats', 'Statistik'],
-            ['games', `Spiele (${history.length})`],
+            ['stats', t('history.tabStats')],
+            ['games', t('history.tabGames', { count: history.length })],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -73,9 +74,9 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory, o
 
       {history.length === 0 ? (
         <p className="mt-10 text-center text-slate-400">
-          Noch keine abgeschlossenen Spiele.
+          {t('history.empty')}
           <br />
-          Sobald ein Spiel einen Sieger hat, taucht es hier auf.
+          {t('history.emptyHint')}
         </p>
       ) : tab === 'stats' ? (
         <StatsView history={history} onDeletePlayer={onDeletePlayer} />
@@ -93,8 +94,8 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory, o
                       className="w-full rounded-2xl bg-slate-800/80 px-4 py-3 text-left hover:bg-slate-800"
                     >
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-lg font-bold">🏆 {winner?.name ?? '(gelöscht)'}</span>
-                        <span className="text-xs text-slate-400">{formatDate(g.finishedAt)}</span>
+                        <span className="text-lg font-bold">🏆 {winner?.name ?? t('history.deletedPlayer')}</span>
+                        <span className="text-xs text-slate-400">{formatDate(g.finishedAt, DATE_TIME)}</span>
                       </div>
                       <p className="mt-1 truncate text-sm text-slate-400">
                         {ranking(g)
@@ -102,7 +103,7 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory, o
                           .join(' · ')}
                       </p>
                       <p className="text-xs text-slate-500">
-                        {g.rounds.length} {g.rounds.length === 1 ? 'Runde' : 'Runden'} · Ziel {g.target}
+                        {t('history.gameMeta', { count: g.rounds.length, target: g.target })}
                       </p>
                     </button>
                   </li>
@@ -111,12 +112,12 @@ export function HistoryScreen({ history, onBack, onDeleteGame, onClearHistory, o
           </ul>
           <button
             onClick={() => {
-              if (confirm('Wirklich den gesamten Verlauf löschen? Das kann nicht rückgängig gemacht werden.'))
+              if (confirm(t('history.confirmClear')))
                 onClearHistory()
             }}
             className="mt-6 py-3 text-sm font-semibold text-slate-500 hover:text-rose-400"
           >
-            Gesamten Verlauf löschen
+            {t('history.clear')}
           </button>
         </>
       )}
@@ -133,14 +134,16 @@ function StatsView({
 }) {
   const stats = playerStats(history)
   const rec = records(history)
+  const { t, formatNumber } = useI18n()
+  const percent = (r: number) => formatNumber(r, { style: 'percent', maximumFractionDigits: 0 })
 
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-2">
-        <Tile label="Spiele" value={rec.games} />
-        <Tile label="Runden" value={rec.rounds} />
-        {rec.bestRound && <Tile label="Beste Runde" value={rec.bestRound.points} sub={rec.bestRound.name} />}
-        {rec.bestGame && <Tile label="Bestes Spiel" value={rec.bestGame.points} sub={rec.bestGame.name} />}
+        <Tile label={t('stats.games')} value={rec.games} />
+        <Tile label={t('stats.rounds')} value={rec.rounds} />
+        {rec.bestRound && <Tile label={t('stats.bestRound')} value={rec.bestRound.points} sub={rec.bestRound.name} />}
+        {rec.bestGame && <Tile label={t('stats.bestGame')} value={rec.bestGame.points} sub={rec.bestGame.name} />}
       </div>
 
       <ol className="flex flex-col gap-2">
@@ -151,38 +154,42 @@ function StatsView({
               <span className="flex-1 truncate text-lg font-semibold">{s.name}</span>
               <span className="text-right">
                 <span className="text-2xl font-black tabular-nums">{s.wins}</span>
-                <span className="text-sm text-slate-400"> / {s.games} Siege</span>
+                <span className="text-sm text-slate-400"> {t('stats.winsOf', { count: s.games })}</span>
               </span>
             </div>
             <dl className="mt-2 grid grid-cols-3 gap-x-2 gap-y-1 text-center text-sm">
-              <Stat label="Ø / Runde" value={s.avgPerRound.toFixed(1).replace('.', ',')} />
-              <Stat label="Siegquote" value={`${pct(s.wins, s.games)} %`} />
-              <Stat label="Beste Runde" value={s.bestRound} />
-              <Stat label="Bust" value={`${s.busts}× (${pct(s.busts, s.rounds)} %)`} />
-              <Stat label="Flip 7" value={`${s.flip7s}×`} />
-              <Stat label="Bestes Spiel" value={s.bestGame} />
+              <Stat
+                label={t('stats.avgPerRound')}
+                value={formatNumber(s.avgPerRound, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+              />
+              <Stat label={t('stats.winRate')} value={percent(ratio(s.wins, s.games))} />
+              <Stat label={t('stats.bestRound')} value={s.bestRound} />
+              <Stat label={t('stats.busts')} value={`${s.busts}× (${percent(ratio(s.busts, s.rounds))})`} />
+              <Stat label={t('stats.flip7s')} value={`${s.flip7s}×`} />
+              <Stat label={t('stats.bestGame')} value={s.bestGame} />
             </dl>
             <div className="mt-2 flex justify-end">
               <button
                 onClick={() => {
-                  const msg =
-                    `${s.name} aus dem Verlauf löschen?\n\n` +
-                    `${s.name} wird aus ${s.games === 1 ? '1 Spiel' : `${s.games} Spielen`} entfernt` +
-                    '.' +
-                    (s.wins ? `\nGewonnene Spiele bleiben erhalten, als Sieger steht dort „(gelöscht)“.` : '') +
-                    '\nDas kann nicht rückgängig gemacht werden.'
+                  const msg = [
+                    t('stats.confirmDeletePlayer', { name: s.name }),
+                    '',
+                    t('stats.confirmDeletePlayerGames', { name: s.name, count: s.games }),
+                    ...(s.wins ? [t('stats.confirmDeletePlayerWins')] : []),
+                    t('common.cannotUndo'),
+                  ].join('\n')
                   if (confirm(msg)) onDeletePlayer(s.key)
                 }}
                 className="rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:text-rose-400"
               >
-                🗑 Aus Verlauf löschen
+                🗑 {t('stats.deletePlayer')}
               </button>
             </div>
           </li>
         ))}
       </ol>
       <p className="text-center text-xs text-slate-500">
-        Spieler werden über ihren Namen zusammengefasst. Flip 7 wird nur bei Eingabe über Karten erkannt.
+        {t('stats.footnote')}
       </p>
     </div>
   )
@@ -209,23 +216,24 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 
 function GameDetail({ game, onBack, onDelete }: { game: ArchivedGame; onBack: () => void; onDelete: () => void }) {
   const ranked = ranking(game)
+  const { t, formatDate } = useI18n()
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 safe-top safe-bottom">
       <header className="flex items-center gap-2 py-3">
         <button onClick={onBack} className="rounded-xl px-2 py-2 font-semibold text-slate-400 hover:text-slate-200">
-          ← Zurück
+          ← {t('common.back')}
         </button>
         <div>
-          <h1 className="text-xl font-black">Spiel vom {new Date(game.finishedAt).toLocaleDateString('de-DE')}</h1>
+          <h1 className="text-xl font-black">{t('history.gameOf', { date: formatDate(game.finishedAt, DATE_ONLY) })}</h1>
           <p className="text-sm text-slate-400">
-            {game.rounds.length} {game.rounds.length === 1 ? 'Runde' : 'Runden'} · Ziel {game.target}
+            {t('history.gameMeta', { count: game.rounds.length, target: game.target })}
           </p>
         </div>
       </header>
 
       {!game.players.some((p) => p.id === game.winnerId) && (
         <p className="mb-3 rounded-xl bg-slate-800 px-4 py-2 text-sm text-slate-400">
-          🏆 Der Sieger dieses Spiels wurde aus dem Verlauf gelöscht.
+          🏆 {t('history.winnerDeleted')}
         </p>
       )}
 
@@ -245,17 +253,17 @@ function GameDetail({ game, onBack, onDelete }: { game: ArchivedGame; onBack: ()
       </ol>
 
       <section className="mt-6">
-        <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">Punkteverlauf</h2>
+        <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">{t('chart.title')}</h2>
         <ScoreChart game={game} />
       </section>
 
       <section className="mt-6">
-        <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">Runden</h2>
+        <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">{t('board.rounds')}</h2>
         <RoundTable game={game} />
       </section>
 
       <button onClick={onDelete} className="mt-auto py-6 text-sm font-semibold text-slate-500 hover:text-rose-400">
-        Spiel aus Verlauf löschen
+        {t('history.deleteGame')}
       </button>
     </div>
   )

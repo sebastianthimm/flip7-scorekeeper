@@ -13,10 +13,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Flip 7 Punkte',
+        name: 'Flip 7 Scorekeeper',
         short_name: 'Flip 7',
-        description: 'Punkte-Zähler für das Kartenspiel Flip 7',
-        lang: 'de',
+        description: 'Score tracker for the card game Flip 7',
+        lang: 'en',
         theme_color: '#020617',
         background_color: '#020617',
         display: 'standalone',

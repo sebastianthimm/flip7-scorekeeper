@@ -13,7 +13,7 @@ Tap in the cards each player kept, and the app does the math: number cards, ×2,
   <img src="docs/screenshots/5-light-mode.png" width="19%" alt="Light mode" />
 </p>
 
-> 🇩🇪 The app's interface is currently in **German**. Translations are welcome – see [Contributing](#contributing).
+> 🌍 Available in **English** and **German** (follows your device language, switchable in settings). [Add your language](#add-a-language) – it's a single file.
 
 ## Features
 
@@ -24,6 +24,7 @@ Tap in the cards each player kept, and the app does the math: number cards, ×2,
 - **Score chart** – everyone's progress over the rounds, with tap-to-inspect tooltips.
 - **History & stats** – finished games are saved: wins, win rate, average per round, busts, Flip 7s, best round, best game.
 - **Players mid-game** – add, rename, remove or reorder players during a game.
+- **Multilingual** – English and German built in, auto-detected from your device; easy to add more.
 - **Dark / light / system theme**, optional **haptic feedback** (Android).
 - **Install to home screen** – full-screen app with its own icon; one tap on Android, step-by-step guide on iPhone.
 - **Private by design** – everything is stored locally in your browser. No server, no tracking.
@@ -64,6 +65,7 @@ npm run build    # production build into dist/
 ```
 src/lib/          game logic, scoring, history, stats (pure functions, unit-tested)
 src/components/   screens and UI components
+src/i18n/         translations (one file per language) and the tiny i18n runtime
 ```
 
 ### Deploy your own copy
@@ -76,10 +78,25 @@ Build command `npm ci && npm run build`, publish directory `dist`.
 
 Issues and pull requests are welcome! Ideas that would help most:
 
-- 🌍 **Translations** (English first) – the UI strings are currently German literals in `src/components/`
+- 🌍 **Translations** – see below
 - 🐛 Bug reports from real game nights
 
 Please run `npm test` and `npm run lint` before opening a PR.
+
+### Add a language
+
+1. Copy `src/i18n/locales/en.ts` to e.g. `src/i18n/locales/fr.ts`, rename the export to `fr` and type it as `Messages`:
+   ```ts
+   import type { Messages } from './en'
+   export const fr: Messages = { 'app.title': 'Flip 7 · Marqueur', /* … */ }
+   ```
+2. Register it in `src/i18n/index.ts`:
+   ```ts
+   fr: { name: 'Français', intl: 'fr-FR', messages: fr },
+   ```
+3. Run `npm test` – it checks that every key exists, nothing is empty and all `{placeholders}` match.
+
+Notes: keep `{placeholders}` unchanged; plural entries (`{ one, other }`) may use any [CLDR plural forms](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html) your language needs; `**text**` renders bold. Dates and numbers are formatted automatically via `Intl`.
 
 ## License
 
@@ -101,6 +118,6 @@ Karten antippen, die App rechnet: Zahlenkarten, ×2, Bonuskarten, Bust und Flip-
 
 **Installieren:** Link auf dem Handy öffnen → auf dem Startbildschirm der App **„Zum Startbildschirm hinzufügen“** tippen.
 
-**Funktionen:** Karten-Rechner oder direkte Zahleneingabe · Rangliste und Rundentabelle · Runden korrigieren · Sieger-Erkennung · Punkte-Diagramm · Verlauf und Spielerstatistik · Spieler während des Spiels bearbeiten · Dunkel/Hell · Vibration (Android, abschaltbar).
+**Funktionen:** Karten-Rechner oder direkte Zahleneingabe · Rangliste und Rundentabelle · Runden korrigieren · Sieger-Erkennung · Punkte-Diagramm · Verlauf und Spielerstatistik · Spieler während des Spiels bearbeiten · Deutsch/Englisch (folgt der Gerätesprache) · Dunkel/Hell · Vibration (Android, abschaltbar).
 
 Inoffizielles Fan-Projekt, nicht verbunden mit The Op Games. Zum Spielen brauchst du das echte Kartenspiel.

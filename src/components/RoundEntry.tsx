@@ -9,6 +9,7 @@ import {
   scoreHand,
   type Hand,
 } from '../lib/scoring'
+import { useI18n } from '../i18n'
 import { HAPTIC, haptic } from '../lib/settings'
 
 type Mode = 'cards' | 'manual'
@@ -66,6 +67,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
     Object.fromEntries(players.map((p) => [p.id, draftFromScore(initial?.[p.id], 'cards')])),
   )
   const [step, setStep] = useState(0)
+  const { t } = useI18n()
 
   const player = players[step]
   const draft = drafts[player.id]
@@ -97,9 +99,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
     const empty = players.filter((p) => isEmptyDraft(drafts[p.id]))
     if (empty.length > 0) {
       const names = empty.map((p) => p.name).join(', ')
-      const ok = confirm(
-        `Für ${names} wurde nichts eingetragen.\n\nTrotzdem mit 0 Punkten speichern?\n(Abbrechen springt zum ersten fehlenden Spieler)`,
-      )
+      const ok = confirm(t('entry.confirmEmpty', { names }))
       if (!ok) {
         setStep(players.indexOf(empty[0]))
         return
@@ -117,11 +117,11 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 safe-top">
       <header className="flex items-center justify-between py-3">
         <button onClick={onCancel} className="rounded-xl px-2 py-2 font-semibold text-slate-400 hover:text-slate-200">
-          ✕ Abbrechen
+          ✕ {t('common.cancel')}
         </button>
-        <h1 className="text-lg font-black">{initial ? `Runde ${roundNumber} bearbeiten` : `Runde ${roundNumber}`}</h1>
+        <h1 className="text-lg font-black">{initial ? t('entry.editTitle', { n: roundNumber }) : t('board.round', { n: roundNumber })}</h1>
         <button onClick={save} className="rounded-xl px-2 py-2 font-semibold text-accent hover:text-accent">
-          Speichern
+          {t('common.save')}
         </button>
       </header>
 
@@ -156,7 +156,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
               onClick={() => setMode(m)}
               className={`rounded-lg px-3 py-1.5 ${draft.mode === m ? 'bg-slate-600 text-white' : 'text-slate-400'}`}
             >
-              {m === 'cards' ? 'Karten' : 'Zahl'}
+              {m === 'cards' ? t('entry.modeCards') : t('entry.modeNumber')}
             </button>
           ))}
         </div>
@@ -167,7 +167,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
           <>
             <section>
               <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">
-                Zahlenkarten ({draft.hand.numbers.length}/{FLIP7_COUNT})
+                {t('entry.numberCards', { count: draft.hand.numbers.length, max: FLIP7_COUNT })}
               </h3>
               <div className="grid grid-cols-5 gap-2">
                 {NUMBER_CARDS.map((n) => {
@@ -191,7 +191,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
             </section>
 
             <section>
-              <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">Bonus-Karten</h3>
+              <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">{t('entry.bonusCards')}</h3>
               <div className="grid grid-cols-6 gap-2">
                 <button
                   onClick={() => setHand((h) => ({ ...h, doubled: !h.doubled }))}
@@ -221,7 +221,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
         ) : (
           <section>
             <label className="mb-2 block text-xs font-semibold tracking-wide text-slate-400 uppercase">
-              Punkte dieser Runde
+              {t('entry.roundPoints')}
             </label>
             <input
               key={player.id}
@@ -254,21 +254,21 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
             draft.hand.busted ? 'bg-rose-500 text-white' : 'bg-slate-800 text-rose-400'
           }`}
         >
-          {draft.hand.busted ? '✗ BUST' : 'Bust'}
+          {draft.hand.busted ? t('entry.busted') : t('entry.bust')}
         </button>
         <button
           onClick={resetCurrent}
           disabled={isEmptyDraft(draft)}
           className="flex-1 rounded-xl bg-slate-800 py-3 text-lg font-black text-slate-200 active:scale-95 disabled:opacity-30"
         >
-          ↺ Zurücksetzen
+          ↺ {t('entry.reset')}
         </button>
       </div>
 
       {/* Ergebnis */}
       <div className="mt-5 rounded-2xl bg-slate-900 px-4 py-4 text-center">
         {draft.mode === 'cards' && breakdown.flip7 && (
-          <p className="mb-1 text-lg font-black text-accent">FLIP 7! +15</p>
+          <p className="mb-1 text-lg font-black text-accent">{t('entry.flip7Bonus')}</p>
         )}
         {draft.mode === 'cards' && (
           <p className="text-sm text-slate-400 tabular-nums">{formatBreakdown(breakdown)}</p>
@@ -291,14 +291,14 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
             onClick={save}
             className="flex-1 rounded-2xl bg-amber-400 py-4 text-xl font-black text-ink shadow-lg shadow-amber-400/20"
           >
-            Runde speichern ✓
+            {t('entry.saveRound')}
           </button>
         ) : (
           <button
             onClick={() => setStep(step + 1)}
             className="flex-1 rounded-2xl bg-sky-400 py-4 text-xl font-black text-ink"
           >
-            Weiter: {players[step + 1].name} →
+            {t('entry.next', { name: players[step + 1].name })}
           </button>
         )}
       </div>

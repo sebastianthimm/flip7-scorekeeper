@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import { HistoryScreen } from './components/HistoryScreen'
 import { InstallSheet } from './components/InstallSheet'
 import { PlayersSheet } from './components/PlayersSheet'
@@ -8,6 +8,8 @@ import { SettingsSheet } from './components/SettingsSheet'
 import { SetupScreen } from './components/SetupScreen'
 import { Sheet, SheetButton } from './components/Sheet'
 import { WinnerScreen } from './components/WinnerScreen'
+import { createTranslator, resolveLocale } from './i18n'
+import { I18nProvider } from './i18n/components'
 import { appReducer, loadAppState } from './lib/appState'
 import { gameStatus } from './lib/game'
 import { promptInstall, useInstallState } from './lib/install'
@@ -26,6 +28,8 @@ export default function App() {
   /** Namen des letzten Spiels, um sie bei "Neues Spiel" vorzubelegen */
   const [lastNames, setLastNames] = useState<string[]>([])
   const install = useInstallState()
+  const locale = resolveLocale(settings.language)
+  const t = useMemo(() => createTranslator(locale), [locale])
 
   useEffect(() => saveGame(game), [game])
   useEffect(() => saveHistory(history), [history])
@@ -34,6 +38,10 @@ export default function App() {
     applyTheme(settings.theme)
     if (settings.theme === 'system') return watchSystemTheme(() => applyTheme('system'))
   }, [settings])
+  useEffect(() => {
+    document.documentElement.lang = locale
+    document.title = t('app.title')
+  }, [locale, t])
 
   const back = () => setView({ kind: 'board' })
   const openHistory = () => {
@@ -51,7 +59,7 @@ export default function App() {
 
   const newGame = () => {
     if (!game) return
-    if (game.rounds.length > 0 && status?.kind !== 'finished' && !confirm('Laufendes Spiel beenden?')) return
+    if (game.rounds.length > 0 && status?.kind !== 'finished' && !confirm(t('menu.confirmEndGame'))) return
     setSheet(null)
     setLastNames(game.players.map((p) => p.name))
     dispatch({ type: 'reset' })
@@ -106,7 +114,7 @@ export default function App() {
           onAddRound={() => setView({ kind: 'entry' })}
           onEditRound={(i) => setView({ kind: 'entry', editIndex: i })}
           onUndo={() => {
-            if (confirm(`Runde ${game.rounds.length} löschen?`)) dispatch({ type: 'undoRound' })
+            if (confirm(t('board.confirmUndo', { n: game.rounds.length }))) dispatch({ type: 'undoRound' })
           }}
           onOpenMenu={() => setSheet('menu')}
         />
@@ -125,19 +133,19 @@ export default function App() {
   }
 
   return (
-    <>
+    <I18nProvider locale={locale}>
       {screen}
 
       {sheet === 'menu' && (
-        <Sheet title="Menü" onClose={() => setSheet(null)}>
+        <Sheet title={t('nav.menu')} onClose={() => setSheet(null)}>
           <div className="flex flex-col gap-2 pb-2">
-            {game && <SheetButton onClick={() => setSheet('players')}>👥 Spieler bearbeiten</SheetButton>}
-            <SheetButton onClick={openHistory}>📊 Verlauf & Statistik</SheetButton>
-            <SheetButton onClick={() => setSheet('settings')}>⚙️ Einstellungen</SheetButton>
-            {!install.standalone && <SheetButton onClick={startInstall}>📲 Zum Startbildschirm hinzufügen</SheetButton>}
+            {game && <SheetButton onClick={() => setSheet('players')}>👥 {t('players.title')}</SheetButton>}
+            <SheetButton onClick={openHistory}>📊 {t('nav.history')}</SheetButton>
+            <SheetButton onClick={() => setSheet('settings')}>⚙️ {t('nav.settings')}</SheetButton>
+            {!install.standalone && <SheetButton onClick={startInstall}>📲 {t('install.cta')}</SheetButton>}
             {game && (
               <SheetButton onClick={newGame} danger>
-                ⏹ Spiel beenden / Neues Spiel
+                ⏹ {t('menu.endGame')}
               </SheetButton>
             )}
           </div>
@@ -150,6 +158,6 @@ export default function App() {
       {sheet === 'settings' && (
         <SettingsSheet settings={settings} onChange={setSettings} onClose={() => setSheet(null)} />
       )}
-    </>
+    </I18nProvider>
   )
 }

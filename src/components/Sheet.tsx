@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useI18n } from '../i18n'
 
 interface Props {
   title: string
@@ -8,6 +9,7 @@ interface Props {
 
 /** Von unten eingeblendetes Panel (Menü, Einstellungen, …) */
 export function Sheet({ title, onClose, children }: Props) {
+  const { t } = useI18n()
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/60" onClick={onClose}>
       <div
@@ -19,7 +21,7 @@ export function Sheet({ title, onClose, children }: Props) {
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-700" />
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-xl font-black">{title}</h2>
-          <button onClick={onClose} aria-label="Schließen" className="rounded-lg px-3 py-2 text-slate-400">
+          <button onClick={onClose} aria-label={t('common.close')} className="rounded-lg px-3 py-2 text-slate-400">
             ✕
           </button>
         </div>
