@@ -30,6 +30,27 @@ export const FLAG_SVGS: Record<string, ReactNode> = {
       <rect y="5" width="30" height="10" fill="#F1BF00" />
     </>
   ),
+  fr: (
+    <>
+      <rect width="10" height="20" fill="#002395" />
+      <rect x="10" width="10" height="20" fill="#fff" />
+      <rect x="20" width="10" height="20" fill="#ED2939" />
+    </>
+  ),
+  it: (
+    <>
+      <rect width="10" height="20" fill="#009246" />
+      <rect x="10" width="10" height="20" fill="#fff" />
+      <rect x="20" width="10" height="20" fill="#CE2B37" />
+    </>
+  ),
+  // Ukraine (Code "uk" = Ukrainisch, nicht United Kingdom)
+  uk: (
+    <>
+      <rect width="30" height="10" fill="#0057B7" />
+      <rect y="10" width="30" height="10" fill="#FFD700" />
+    </>
+  ),
   pl: (
     <>
       <rect width="30" height="10" fill="#fff" />

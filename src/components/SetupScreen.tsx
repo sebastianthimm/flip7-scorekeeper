@@ -14,7 +14,7 @@ interface Props {
 }
 
 const FOOTER_BUTTON =
-  'flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1 py-2.5 text-sm font-semibold text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+  'flex min-w-0 flex-col items-center gap-1 rounded-2xl px-0.5 py-2.5 text-xs font-semibold text-slate-400 hover:bg-slate-900 hover:text-slate-200'
 
 export function SetupScreen({ initialNames, onStart, onOpenHistory, onOpenSettings, onOpenLanguage, onInstall }: Props) {
   const [names, setNames] = useState<string[]>(initialNames?.length ? initialNames : ['', '', ''])

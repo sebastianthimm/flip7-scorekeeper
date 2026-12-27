@@ -60,6 +60,23 @@ describe('createTranslator', () => {
     expect(pl('history.gameMeta', { count: 12, target: 200 })).toBe('12 rund · Cel 200')
   })
 
+  it('Ukrainisch: drei Pluralformen (1 / 2–4 / 5+)', () => {
+    const uk = t('uk')
+    expect(uk('history.gameMeta', { count: 1, target: 200 })).toBe('1 раунд · Ціль 200')
+    expect(uk('history.gameMeta', { count: 3, target: 200 })).toBe('3 раунди · Ціль 200')
+    expect(uk('history.gameMeta', { count: 11, target: 200 })).toBe('11 раундів · Ціль 200')
+    expect(uk('history.gameMeta', { count: 21, target: 200 })).toBe('21 раунд · Ціль 200')
+  })
+
+  it('Französisch: 0 und 1 sind Singular', () => {
+    expect(t('fr')('stats.winsOf', { count: 1 })).toBe('sur 1 partie gagnée')
+    expect(t('fr')('stats.winsOf', { count: 3 })).toBe('sur 3 parties gagnées')
+  })
+
+  it('Italienisch', () => {
+    expect(t('it')('board.addRound', { n: 2 })).toBe('Inserisci round 2')
+  })
+
   it('Spanisch', () => {
     expect(t('es')('winner.afterRounds', { count: 1 })).toBe('¡gana tras 1 ronda!')
     expect(t('es')('board.addRound', { n: 4 })).toBe('Anotar ronda 4')
@@ -68,10 +85,13 @@ describe('createTranslator', () => {
 
 describe('detectLocale', () => {
   it('nimmt die erste unterstützte Gerätesprache', () => {
-    expect(detectLocale(['fr-FR', 'de-AT', 'en-US'])).toBe('de')
+    expect(detectLocale(['ja-JP', 'de-AT', 'en-US'])).toBe('de')
     expect(detectLocale(['en-GB'])).toBe('en')
     expect(detectLocale(['es-MX'])).toBe('es')
     expect(detectLocale(['pl'])).toBe('pl')
+    expect(detectLocale(['fr-CA'])).toBe('fr')
+    expect(detectLocale(['it-CH'])).toBe('it')
+    expect(detectLocale(['uk-UA'])).toBe('uk')
   })
 
   it('fällt auf Englisch zurück', () => {

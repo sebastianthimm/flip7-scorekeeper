@@ -3,7 +3,10 @@ import type { Plural } from './types'
 import { de } from './locales/de'
 import { en, type MessageKey, type Messages } from './locales/en'
 import { es } from './locales/es'
+import { fr } from './locales/fr'
+import { it } from './locales/it'
 import { pl } from './locales/pl'
+import { uk } from './locales/uk'
 
 /**
  * Verfügbare Sprachen (Reihenfolge = Reihenfolge in der Auswahl). Neue Sprache hinzufügen:
@@ -13,8 +16,11 @@ import { pl } from './locales/pl'
 export const LOCALES = {
   en: { name: 'English', flag: '🇬🇧', intl: 'en-US', messages: en },
   de: { name: 'Deutsch', flag: '🇩🇪', intl: 'de-DE', messages: de },
+  fr: { name: 'Français', flag: '🇫🇷', intl: 'fr-FR', messages: fr },
   es: { name: 'Español', flag: '🇪🇸', intl: 'es', messages: es },
+  it: { name: 'Italiano', flag: '🇮🇹', intl: 'it-IT', messages: it },
   pl: { name: 'Polski', flag: '🇵🇱', intl: 'pl-PL', messages: pl },
+  uk: { name: 'Українська', flag: '🇺🇦', intl: 'uk-UA', messages: uk },
 } satisfies Record<string, { name: string; flag: string; intl: string; messages: Messages }>
 
 export type Locale = keyof typeof LOCALES

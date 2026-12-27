@@ -13,7 +13,7 @@ Tap in the cards each player kept, and the app does the math: number cards, ×2,
   <img src="docs/screenshots/5-light-mode.png" width="19%" alt="Light mode" />
 </p>
 
-> 🌍 Available in **English, German, Spanish and Polish** (follows your device language, switchable with one tap). [Add your language](#add-a-language) – it's a single file.
+> 🌍 Available in **English, German, French, Spanish, Italian, Polish and Ukrainian** (follows your device language, switchable with one tap). [Add your language](#add-a-language) – it's a single file.
 
 ## Features
 
@@ -24,7 +24,7 @@ Tap in the cards each player kept, and the app does the math: number cards, ×2,
 - **Score chart** – everyone's progress over the rounds, with tap-to-inspect tooltips.
 - **History & stats** – finished games are saved: wins, win rate, average per round, busts, Flip 7s, best round, best game.
 - **Players mid-game** – add, rename, remove or reorder players during a game.
-- **Multilingual** – English, German, Spanish and Polish built in, auto-detected from your device; easy to add more.
+- **Multilingual** – 7 languages built in (EN, DE, FR, ES, IT, PL, UK), auto-detected from your device; easy to add more.
 - **Dark / light / system theme**, optional **haptic feedback** (Android).
 - **Install to home screen** – full-screen app with its own icon; one tap on Android, step-by-step guide on iPhone.
 - **Private by design** – everything is stored locally in your browser. No server, no tracking.
@@ -119,6 +119,6 @@ Karten antippen, die App rechnet: Zahlenkarten, ×2, Bonuskarten, Bust und Flip-
 
 **Installieren:** Link auf dem Handy öffnen → auf dem Startbildschirm der App **„Zum Startbildschirm hinzufügen“** tippen.
 
-**Funktionen:** Karten-Rechner oder direkte Zahleneingabe · Rangliste und Rundentabelle · Runden korrigieren · Sieger-Erkennung · Punkte-Diagramm · Verlauf und Spielerstatistik · Spieler während des Spiels bearbeiten · Deutsch, Englisch, Spanisch, Polnisch (folgt der Gerätesprache) · Dunkel/Hell · Vibration (Android, abschaltbar).
+**Funktionen:** Karten-Rechner oder direkte Zahleneingabe · Rangliste und Rundentabelle · Runden korrigieren · Sieger-Erkennung · Punkte-Diagramm · Verlauf und Spielerstatistik · Spieler während des Spiels bearbeiten · 7 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Italienisch, Polnisch, Ukrainisch (folgt der Gerätesprache) · Dunkel/Hell · Vibration (Android, abschaltbar).
 
 Inoffizielles Fan-Projekt, nicht verbunden mit The Op Games. Zum Spielen brauchst du das echte Kartenspiel.
