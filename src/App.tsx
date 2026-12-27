@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState, type ReactNode } from 'react'
 import { HistoryScreen } from './components/HistoryScreen'
+import { InstallSheet } from './components/InstallSheet'
 import { PlayersSheet } from './components/PlayersSheet'
 import { RoundEntry } from './components/RoundEntry'
 import { Scoreboard } from './components/Scoreboard'
@@ -9,12 +10,13 @@ import { Sheet, SheetButton } from './components/Sheet'
 import { WinnerScreen } from './components/WinnerScreen'
 import { appReducer, loadAppState } from './lib/appState'
 import { gameStatus } from './lib/game'
+import { promptInstall, useInstallState } from './lib/install'
 import { saveHistory } from './lib/history'
 import { applyTheme, getSettings, saveSettings, watchSystemTheme, type Settings } from './lib/settings'
 import { saveGame } from './lib/storage'
 
 type View = { kind: 'board' } | { kind: 'entry'; editIndex?: number } | { kind: 'history' }
-type SheetKind = 'menu' | 'players' | 'settings'
+type SheetKind = 'menu' | 'players' | 'settings' | 'install'
 
 export default function App() {
   const [{ game, history }, dispatch] = useReducer(appReducer, undefined, loadAppState)
@@ -23,6 +25,7 @@ export default function App() {
   const [sheet, setSheet] = useState<SheetKind | null>(null)
   /** Namen des letzten Spiels, um sie bei "Neues Spiel" vorzubelegen */
   const [lastNames, setLastNames] = useState<string[]>([])
+  const install = useInstallState()
 
   useEffect(() => saveGame(game), [game])
   useEffect(() => saveHistory(history), [history])
@@ -39,6 +42,12 @@ export default function App() {
   }
 
   const status = game ? gameStatus(game) : null
+
+  /** Nativer Installationsdialog, falls vorhanden – sonst Anleitung (iPhone, Firefox, …) */
+  const startInstall = async () => {
+    if (await promptInstall()) setSheet(null)
+    else setSheet('install')
+  }
 
   const newGame = () => {
     if (!game) return
@@ -64,6 +73,7 @@ export default function App() {
         initialNames={lastNames}
         onOpenHistory={openHistory}
         onOpenSettings={() => setSheet('settings')}
+        onInstall={install.standalone ? undefined : startInstall}
         onStart={(names, target) => {
           dispatch({ type: 'start', names, target })
           back()
@@ -123,6 +133,7 @@ export default function App() {
             {game && <SheetButton onClick={() => setSheet('players')}>👥 Spieler bearbeiten</SheetButton>}
             <SheetButton onClick={openHistory}>📊 Verlauf & Statistik</SheetButton>
             <SheetButton onClick={() => setSheet('settings')}>⚙️ Einstellungen</SheetButton>
+            {!install.standalone && <SheetButton onClick={startInstall}>📲 Zum Startbildschirm hinzufügen</SheetButton>}
             {game && (
               <SheetButton onClick={newGame} danger>
                 ⏹ Spiel beenden / Neues Spiel
@@ -134,6 +145,7 @@ export default function App() {
       {sheet === 'players' && game && (
         <PlayersSheet game={game} dispatch={dispatch} onClose={() => setSheet(null)} />
       )}
+      {sheet === 'install' && <InstallSheet onClose={() => setSheet(null)} />}
       {sheet === 'settings' && (
         <SettingsSheet settings={settings} onChange={setSettings} onClose={() => setSheet(null)} />
       )}

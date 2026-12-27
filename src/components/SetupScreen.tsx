@@ -6,9 +6,11 @@ interface Props {
   onStart: (names: string[], target: number) => void
   onOpenHistory: () => void
   onOpenSettings: () => void
+  /** Nur gesetzt, wenn die App noch nicht installiert ist */
+  onInstall?: () => void
 }
 
-export function SetupScreen({ initialNames, onStart, onOpenHistory, onOpenSettings }: Props) {
+export function SetupScreen({ initialNames, onStart, onOpenHistory, onOpenSettings, onInstall }: Props) {
   const [names, setNames] = useState<string[]>(initialNames?.length ? initialNames : ['', '', ''])
   const [target, setTarget] = useState(DEFAULT_TARGET)
 
@@ -34,6 +36,21 @@ export function SetupScreen({ initialNames, onStart, onOpenHistory, onOpenSettin
         </h1>
         <p className="mt-1 text-slate-400">Punkte-Zähler</p>
       </header>
+
+      {onInstall && (
+        <button
+          type="button"
+          onClick={onInstall}
+          className="mb-5 flex w-full items-center gap-3 rounded-2xl bg-sky-400/15 px-4 py-3 text-left ring-1 ring-sky-400/40 hover:bg-sky-400/25"
+        >
+          <span className="text-2xl">📲</span>
+          <span className="flex-1">
+            <span className="block font-bold">Zum Startbildschirm hinzufügen</span>
+            <span className="block text-sm text-slate-400">Als App mit eigenem Icon, auch offline</span>
+          </span>
+          <span className="text-slate-400">›</span>
+        </button>
+      )}
 
       <form
         className="flex flex-1 flex-col gap-6"

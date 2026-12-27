@@ -8,7 +8,12 @@ Web-App (PWA) zum Zählen der Punkte beim Kartenspiel Flip 7 – fürs Handy, of
 - Runden eintragen per **Karten-Rechner** (Zahlen, x2, Bonus-Karten, Bust, Flip 7 automatisch) oder **direkter Zahl**
 - Rangliste, Rundentabelle, Runden nachträglich bearbeiten oder löschen
 - Sieger-Erkennung: Nach einer Runde mit ≥ Ziel gewinnt die höchste Punktzahl (Gleichstand → weiterspielen)
-- Spielstand bleibt im Browser gespeichert (localStorage)
+- Spieler während des Spiels hinzufügen, umbenennen, entfernen, umsortieren
+- Verlauf abgeschlossener Spiele, Spielerstatistik (Siege, Ø pro Runde, Bust/Flip 7, Bestwerte)
+- Punkte-Diagramm mit Tooltip
+- Einstellungen: Dunkel / Hell / System, Vibration (abschaltbar)
+- Knopf „Zum Startbildschirm hinzufügen“ (nativer Dialog auf Android/Chrome, Anleitung auf iOS)
+- Alles bleibt im Browser gespeichert (localStorage), kein Server
 
 ## Punkte-Regeln
 
