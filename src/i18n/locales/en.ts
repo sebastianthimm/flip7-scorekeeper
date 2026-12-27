@@ -26,6 +26,7 @@ export const en = {
   // Navigation & menu
   'nav.menu': 'Menu',
   'nav.history': 'History & stats',
+  'nav.historyShort': 'Stats',
   'nav.settings': 'Settings',
   'menu.endGame': 'End game / New game',
   'menu.confirmEndGame': 'End the current game?',
@@ -150,6 +151,10 @@ export const en = {
     'The browser rejected the vibration. Check battery saver and Do Not Disturb, or open the app in Chrome.',
   'settings.vibrationTestUnsupported':
     "Your browser doesn't support vibration. On Android it works in Chrome and Samsung Internet.",
+
+  // Language picker
+  'language.auto': 'automatic',
+  'language.useDevice': 'Use device language ({language})',
 
   // Install
   'install.cta': 'Add to home screen',

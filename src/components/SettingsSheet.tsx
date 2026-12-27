@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { detectLocale, LOCALES, useI18n, type LanguageSetting, type Locale } from '../i18n'
+import { LOCALES, useI18n } from '../i18n'
+import { Flag } from '../i18n/components'
 import type { MessageKey } from '../i18n/locales/en'
 import { canVibrate, testVibration, type Settings, type Theme } from '../lib/settings'
 import { Sheet } from './Sheet'
@@ -8,6 +9,7 @@ interface Props {
   settings: Settings
   onChange: (s: Settings) => void
   onClose: () => void
+  onOpenLanguage: () => void
 }
 
 const THEMES: [Theme, MessageKey][] = [
@@ -25,13 +27,9 @@ const TEST_RESULT: Record<ReturnType<typeof testVibration>, MessageKey> = {
 const segment = (active: boolean) =>
   `flex-1 rounded-lg px-2 py-2.5 whitespace-nowrap ${active ? 'bg-slate-600 text-white' : 'text-slate-400'}`
 
-export function SettingsSheet({ settings, onChange, onClose }: Props) {
-  const { t } = useI18n()
+export function SettingsSheet({ settings, onChange, onClose, onOpenLanguage }: Props) {
+  const { t, locale } = useI18n()
   const [testResult, setTestResult] = useState<ReturnType<typeof testVibration> | null>(null)
-  const languages: [LanguageSetting, string][] = [
-    ['auto', t('settings.languageAuto', { language: LOCALES[detectLocale()].name })],
-    ...(Object.keys(LOCALES) as Locale[]).map((l): [LanguageSetting, string] => [l, LOCALES[l].name]),
-  ]
 
   return (
     <Sheet title={t('nav.settings')} onClose={onClose}>
@@ -39,18 +37,19 @@ export function SettingsSheet({ settings, onChange, onClose }: Props) {
         <h3 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">
           {t('settings.language')}
         </h3>
-        <div className="flex flex-wrap rounded-xl bg-slate-800 p-1 font-semibold">
-          {languages.map(([value, label]) => (
-            <button
-              key={value}
-              onClick={() => onChange({ ...settings, language: value })}
-              className={segment(settings.language === value)}
-              lang={value === 'auto' ? undefined : value}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <button
+          onClick={onOpenLanguage}
+          className="flex w-full items-center gap-4 rounded-xl bg-slate-800 px-4 py-4 text-left text-lg font-semibold hover:bg-slate-700"
+        >
+          <Flag locale={locale} className="h-6 w-9" />
+          <span className="flex-1">
+            {LOCALES[locale].name}
+            {settings.language === 'auto' && (
+              <span className="ml-2 text-sm font-normal text-slate-400">({t('language.auto')})</span>
+            )}
+          </span>
+          <span className="text-slate-400">›</span>
+        </button>
       </section>
 
       <section className="mb-5">

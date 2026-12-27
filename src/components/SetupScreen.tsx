@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useI18n } from '../i18n'
+import { LOCALES, useI18n } from '../i18n'
+import { Flag } from '../i18n/components'
 import { DEFAULT_TARGET } from '../lib/scoring'
 
 interface Props {
@@ -7,14 +8,18 @@ interface Props {
   onStart: (names: string[], target: number) => void
   onOpenHistory: () => void
   onOpenSettings: () => void
+  onOpenLanguage: () => void
   /** Nur gesetzt, wenn die App noch nicht installiert ist */
   onInstall?: () => void
 }
 
-export function SetupScreen({ initialNames, onStart, onOpenHistory, onOpenSettings, onInstall }: Props) {
+const FOOTER_BUTTON =
+  'flex min-w-0 flex-col items-center gap-1 rounded-2xl px-1 py-2.5 text-sm font-semibold text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+
+export function SetupScreen({ initialNames, onStart, onOpenHistory, onOpenSettings, onOpenLanguage, onInstall }: Props) {
   const [names, setNames] = useState<string[]>(initialNames?.length ? initialNames : ['', '', ''])
   const [target, setTarget] = useState(DEFAULT_TARGET)
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
 
   const cleaned = names.map((n) => n.trim()).filter(Boolean)
   const canStart = cleaned.length >= 2 && target > 0
@@ -142,20 +147,25 @@ export function SetupScreen({ initialNames, onStart, onOpenHistory, onOpenSettin
             {t('setup.start')}
           </button>
           {!canStart && <p className="mt-2 text-center text-sm text-slate-500">{t('setup.minPlayers')}</p>}
-          <div className="mt-3 flex">
-            <button
-              type="button"
-              onClick={onOpenHistory}
-              className="flex-1 rounded-2xl py-3 font-semibold text-slate-400 hover:text-slate-200"
-            >
-              📊 {t('nav.history')}
+          <div className="mt-3 grid grid-cols-3 gap-1">
+            <button type="button" onClick={onOpenHistory} className={FOOTER_BUTTON}>
+              <span className="text-xl leading-5">📊</span>
+              <span className="w-full truncate">{t('nav.historyShort')}</span>
+            </button>
+            <button type="button" onClick={onOpenSettings} className={FOOTER_BUTTON}>
+              <span className="text-xl leading-5">⚙️</span>
+              <span className="w-full truncate">{t('nav.settings')}</span>
             </button>
             <button
               type="button"
-              onClick={onOpenSettings}
-              className="flex-1 rounded-2xl py-3 font-semibold text-slate-400 hover:text-slate-200"
+              onClick={onOpenLanguage}
+              className={FOOTER_BUTTON}
+              aria-label={`${t('settings.language')}: ${LOCALES[locale].name}`}
             >
-              ⚙️ {t('nav.settings')}
+              <span className="flex h-5 items-center">
+                <Flag locale={locale} />
+              </span>
+              <span className="w-full truncate">{LOCALES[locale].name}</span>
             </button>
           </div>
         </div>

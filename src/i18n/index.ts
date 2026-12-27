@@ -2,16 +2,20 @@ import { createContext, useContext } from 'react'
 import type { Plural } from './types'
 import { de } from './locales/de'
 import { en, type MessageKey, type Messages } from './locales/en'
+import { es } from './locales/es'
+import { pl } from './locales/pl'
 
 /**
- * Verfügbare Sprachen. Neue Sprache hinzufügen:
+ * Verfügbare Sprachen (Reihenfolge = Reihenfolge in der Auswahl). Neue Sprache hinzufügen:
  *   1. src/i18n/locales/en.ts nach z. B. fr.ts kopieren und übersetzen (Typ `Messages` erzwingt Vollständigkeit)
- *   2. hier eine Zeile ergänzen
+ *   2. hier eine Zeile ergänzen (`flag` = Emoji als Fallback; optional ein SVG in flags.tsx)
  */
 export const LOCALES = {
-  en: { name: 'English', intl: 'en-US', messages: en },
-  de: { name: 'Deutsch', intl: 'de-DE', messages: de },
-} satisfies Record<string, { name: string; intl: string; messages: Messages }>
+  en: { name: 'English', flag: '🇬🇧', intl: 'en-US', messages: en },
+  de: { name: 'Deutsch', flag: '🇩🇪', intl: 'de-DE', messages: de },
+  es: { name: 'Español', flag: '🇪🇸', intl: 'es', messages: es },
+  pl: { name: 'Polski', flag: '🇵🇱', intl: 'pl-PL', messages: pl },
+} satisfies Record<string, { name: string; flag: string; intl: string; messages: Messages }>
 
 export type Locale = keyof typeof LOCALES
 export type LanguageSetting = 'auto' | Locale

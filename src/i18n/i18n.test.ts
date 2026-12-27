@@ -50,12 +50,28 @@ describe('createTranslator', () => {
     expect(t('en')('winner.afterRounds', { count: 5 })).toBe('wins after 5 rounds!')
     expect(t('de')('history.gameMeta', { count: 1, target: 200 })).toBe('1 Runde · Ziel 200')
   })
+
+  it('Polnisch: drei Pluralformen (1 / 2–4 / 5+)', () => {
+    const pl = t('pl')
+    expect(pl('history.gameMeta', { count: 1, target: 200 })).toBe('1 runda · Cel 200')
+    expect(pl('history.gameMeta', { count: 3, target: 200 })).toBe('3 rundy · Cel 200')
+    expect(pl('history.gameMeta', { count: 5, target: 200 })).toBe('5 rund · Cel 200')
+    expect(pl('history.gameMeta', { count: 22, target: 200 })).toBe('22 rundy · Cel 200')
+    expect(pl('history.gameMeta', { count: 12, target: 200 })).toBe('12 rund · Cel 200')
+  })
+
+  it('Spanisch', () => {
+    expect(t('es')('winner.afterRounds', { count: 1 })).toBe('¡gana tras 1 ronda!')
+    expect(t('es')('board.addRound', { n: 4 })).toBe('Anotar ronda 4')
+  })
 })
 
 describe('detectLocale', () => {
   it('nimmt die erste unterstützte Gerätesprache', () => {
     expect(detectLocale(['fr-FR', 'de-AT', 'en-US'])).toBe('de')
     expect(detectLocale(['en-GB'])).toBe('en')
+    expect(detectLocale(['es-MX'])).toBe('es')
+    expect(detectLocale(['pl'])).toBe('pl')
   })
 
   it('fällt auf Englisch zurück', () => {

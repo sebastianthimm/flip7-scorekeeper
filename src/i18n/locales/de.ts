@@ -18,6 +18,7 @@ export const de: Messages = {
   // Navigation & Menü
   'nav.menu': 'Menü',
   'nav.history': 'Verlauf & Statistik',
+  'nav.historyShort': 'Statistik',
   'nav.settings': 'Einstellungen',
   'menu.endGame': 'Spiel beenden / Neues Spiel',
   'menu.confirmEndGame': 'Laufendes Spiel beenden?',
@@ -139,6 +140,10 @@ export const de: Messages = {
     'Der Browser hat die Vibration abgelehnt. Prüfe Energiesparmodus und Nicht stören, oder öffne die App in Chrome.',
   'settings.vibrationTestUnsupported':
     'Dein Browser unterstützt keine Vibration. Auf Android funktioniert sie in Chrome und Samsung Internet.',
+
+  // Sprachauswahl
+  'language.auto': 'automatisch',
+  'language.useDevice': 'Gerätesprache verwenden ({language})',
 
   // Installation
   'install.cta': 'Zum Startbildschirm hinzufügen',

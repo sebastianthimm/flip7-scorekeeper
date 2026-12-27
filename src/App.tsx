@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import { HistoryScreen } from './components/HistoryScreen'
 import { InstallSheet } from './components/InstallSheet'
+import { LanguageSheet } from './components/LanguageSheet'
 import { PlayersSheet } from './components/PlayersSheet'
 import { RoundEntry } from './components/RoundEntry'
 import { Scoreboard } from './components/Scoreboard'
@@ -18,7 +19,7 @@ import { applyTheme, getSettings, saveSettings, watchSystemTheme, type Settings 
 import { saveGame } from './lib/storage'
 
 type View = { kind: 'board' } | { kind: 'entry'; editIndex?: number } | { kind: 'history' }
-type SheetKind = 'menu' | 'players' | 'settings' | 'install'
+type SheetKind = 'menu' | 'players' | 'settings' | 'install' | 'language'
 
 export default function App() {
   const [{ game, history }, dispatch] = useReducer(appReducer, undefined, loadAppState)
@@ -82,6 +83,7 @@ export default function App() {
         initialNames={lastNames}
         onOpenHistory={openHistory}
         onOpenSettings={() => setSheet('settings')}
+        onOpenLanguage={() => setSheet('language')}
         onInstall={install.standalone ? undefined : startInstall}
         onStart={(names, target) => {
           dispatch({ type: 'start', names, target })
@@ -155,8 +157,20 @@ export default function App() {
         <PlayersSheet game={game} dispatch={dispatch} onClose={() => setSheet(null)} />
       )}
       {sheet === 'install' && <InstallSheet onClose={() => setSheet(null)} />}
+      {sheet === 'language' && (
+        <LanguageSheet
+          setting={settings.language}
+          onChange={(language) => setSettings((s) => ({ ...s, language }))}
+          onClose={() => setSheet(null)}
+        />
+      )}
       {sheet === 'settings' && (
-        <SettingsSheet settings={settings} onChange={setSettings} onClose={() => setSheet(null)} />
+        <SettingsSheet
+          settings={settings}
+          onChange={setSettings}
+          onClose={() => setSheet(null)}
+          onOpenLanguage={() => setSheet('language')}
+        />
       )}
     </I18nProvider>
   )
