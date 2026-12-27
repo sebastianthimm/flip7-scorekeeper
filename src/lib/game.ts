@@ -5,16 +5,16 @@ export interface Player {
   name: string
 }
 
-/** Ergebnis eines Spielers in einer Runde */
+/** A player's result in one round */
 export interface PlayerRoundScore {
   points: number
   busted: boolean
   flip7: boolean
-  /** Falls über den Karten-Rechner eingegeben: die Karten (zum späteren Bearbeiten) */
+  /** If entered via the card calculator: the cards (for later editing) */
   hand?: Hand
 }
 
-/** Eine Runde: Ergebnis je Spieler-ID */
+/** One round: result per player ID */
 export type Round = Record<string, PlayerRoundScore>
 
 export interface Game {
@@ -55,7 +55,7 @@ export function totals(game: Game): Record<string, number> {
   return Object.fromEntries(game.players.map((p) => [p.id, totalFor(game, p.id)]))
 }
 
-/** Spieler sortiert nach Gesamtpunkten (absteigend), bei Gleichstand in Sitzreihenfolge */
+/** Players sorted by total points (descending), ties keep seating order */
 export function ranking(game: Game): { player: Player; total: number }[] {
   const t = totals(game)
   return game.players
@@ -64,8 +64,8 @@ export function ranking(game: Game): { player: Player; total: number }[] {
 }
 
 /**
- * Spielende: Hat nach einer Runde jemand das Ziel erreicht, gewinnt die höchste Punktzahl.
- * Bei Gleichstand an der Spitze wird weitergespielt.
+ * End of game: once someone has reached the target after a round, the highest score wins.
+ * If the lead is tied, play continues.
  */
 export function gameStatus(game: Game): GameStatus {
   if (game.rounds.length === 0) return { kind: 'playing' }
@@ -111,7 +111,7 @@ export function gameReducer(state: Game | null, action: GameAction): Game | null
     case 'rematch':
       return { ...state, id: newId(), createdAt: Date.now(), rounds: [] }
     case 'addPlayer': {
-      // Neue Spieler steigen mit 0 Punkten ein; für vergangene Runden gibt es keinen Eintrag
+      // New players join with 0 points; there are no entries for past rounds
       const name = action.name.trim()
       if (!name) return state
       return { ...state, players: [...state.players, { id: newId(), name }] }
@@ -122,7 +122,7 @@ export function gameReducer(state: Game | null, action: GameAction): Game | null
       return { ...state, players: state.players.map((p) => (p.id === action.id ? { ...p, name } : p)) }
     }
     case 'removePlayer':
-      // Rundendaten bleiben erhalten, zählen aber nicht mehr (Spieler taucht nirgends mehr auf)
+      // Round data is kept but no longer counts (the player no longer appears anywhere)
       if (state.players.length <= 2) return state
       return { ...state, players: state.players.filter((p) => p.id !== action.id) }
     case 'movePlayer': {

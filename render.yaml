@@ -1,4 +1,4 @@
-# Render Blueprint: statische Seite, wird bei jedem Push auf main neu gebaut
+# Render blueprint: static site, rebuilt on every push to main
 services:
   - type: web
     name: flip7
@@ -11,14 +11,14 @@ services:
       - key: NODE_VERSION
         value: 24
     headers:
-      # Service Worker nie cachen, damit Updates sofort ankommen
+      # Never cache the service worker so updates arrive immediately
       - path: /sw.js
         name: Cache-Control
         value: no-cache
       - path: /index.html
         name: Cache-Control
         value: no-cache
-      # Gebaute Assets haben Hash im Dateinamen → dürfen lange gecacht werden
+      # Built assets have a hash in the file name → may be cached for a long time
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=31536000, immutable

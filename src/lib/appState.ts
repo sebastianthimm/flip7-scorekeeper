@@ -23,11 +23,11 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       return { ...state, history: [] }
     default: {
       const game = gameReducer(state.game, action)
-      // Beendete Spiele landen automatisch im Verlauf (und werden bei Korrekturen aktualisiert)
+      // Finished games are added to the history automatically (and updated after corrections)
       return { game, history: syncHistory(state.history, game) }
     }
   }
 }
 
-/** Beim Start nicht neu synchronisieren – sonst käme ein gelöschtes, noch offenes Siegerspiel zurück */
+/** Don't re-sync on startup – otherwise a deleted but still open finished game would come back */
 export const loadAppState = (): AppState => ({ game: loadGame(), history: loadHistory() })

@@ -7,7 +7,7 @@ interface Props {
   children: ReactNode
 }
 
-/** Von unten eingeblendetes Panel (Menü, Einstellungen, …) */
+/** Bottom sheet panel (menu, settings, …) */
 export function Sheet({ title, onClose, children }: Props) {
   const { t } = useI18n()
   return (

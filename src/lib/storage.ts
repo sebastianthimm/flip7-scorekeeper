@@ -18,6 +18,6 @@ export function saveGame(game: Game | null): void {
     if (game) localStorage.setItem(KEY, JSON.stringify(game))
     else localStorage.removeItem(KEY)
   } catch {
-    // Speicher voll oder deaktiviert – App funktioniert trotzdem, nur ohne Persistenz
+    // storage full or disabled – the app still works, just without persistence
   }
 }

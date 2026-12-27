@@ -9,7 +9,7 @@ interface Props {
   onOpenHistory: () => void
   onOpenSettings: () => void
   onOpenLanguage: () => void
-  /** Nur gesetzt, wenn die App noch nicht installiert ist */
+  /** Only set if the app is not installed yet */
   onInstall?: () => void
 }
 

@@ -5,7 +5,7 @@ import App from './App.tsx'
 import { initInstallPrompt } from './lib/install'
 import { applyTheme, getSettings } from './lib/settings'
 
-// Theme vor dem ersten Rendern setzen, damit nichts aufblitzt
+// Apply the theme before the first render to avoid a flash
 applyTheme(getSettings().theme)
 initInstallPrompt()
 

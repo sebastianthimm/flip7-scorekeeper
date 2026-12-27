@@ -40,7 +40,7 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
         </div>
       )}
 
-      {/* Rangliste */}
+      {/* Ranking */}
       <ol className="flex flex-col gap-2">
         {ranked.map(({ player, total }, i) => {
           const pct = Math.min(100, (total / game.target) * 100)
@@ -63,7 +63,7 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
         })}
       </ol>
 
-      {/* Rundenübersicht */}
+      {/* Round overview */}
       {game.rounds.length > 0 && (
         <section className="mt-6">
           <div className="mb-2 flex items-center justify-between">

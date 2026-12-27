@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 
 /**
- * Flaggen als kleine SVGs (Emoji-Flaggen zeigt Windows nur als Buchstaben an).
- * Für eine neue Sprache hier ein SVG ergänzen – ohne Eintrag wird das Emoji aus LOCALES verwendet.
- * Alle Flaggen im Seitenverhältnis 3:2 (viewBox 0 0 30 20).
+ * Flags as small SVGs (Windows renders flag emoji as plain letters).
+ * For a new language add an SVG here – without an entry the emoji from LOCALES is used.
+ * All flags use a 3:2 aspect ratio (viewBox 0 0 30 20).
  */
 export const FLAG_SVGS: Record<string, ReactNode> = {
-  // Vereinigtes Königreich (vereinfachter Union Jack)
+  // United Kingdom (simplified Union Jack)
   en: (
     <>
       <rect width="30" height="20" fill="#012169" />
@@ -23,7 +23,7 @@ export const FLAG_SVGS: Record<string, ReactNode> = {
       <rect y="13.33" width="30" height="6.67" fill="#FFCE00" />
     </>
   ),
-  // Spanien (ohne Wappen, vereinfacht)
+  // Spain (simplified, without coat of arms)
   es: (
     <>
       <rect width="30" height="20" fill="#AA151B" />
@@ -44,14 +44,14 @@ export const FLAG_SVGS: Record<string, ReactNode> = {
       <rect x="20" width="10" height="20" fill="#CE2B37" />
     </>
   ),
-  // Ukraine (Code "uk" = Ukrainisch, nicht United Kingdom)
+  // Ukraine (code "uk" = Ukrainian, not United Kingdom)
   uk: (
     <>
       <rect width="30" height="10" fill="#0057B7" />
       <rect y="10" width="30" height="10" fill="#FFD700" />
     </>
   ),
-  // Russisch: bewusst keine Landesflagge, sondern ein neutrales Sprachkürzel
+  // Russian: deliberately no national flag, but a neutral language badge
   ru: (
     <>
       <rect width="30" height="20" fill="#64748b" />

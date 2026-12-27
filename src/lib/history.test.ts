@@ -20,12 +20,12 @@ function play(game: Game, ...rounds: PlayerRoundScore[][]): Game {
 describe('syncHistory', () => {
   const g = createGame(['Anna', 'Ben'], 100)
 
-  it('ignoriert laufende Spiele', () => {
+  it('ignores running games', () => {
     const h: ArchivedGame[] = []
     expect(syncHistory(h, play(g, [s(50), s(20)]))).toBe(h)
   })
 
-  it('trägt beendete Spiele ein und bleibt stabil', () => {
+  it('adds finished games and stays stable', () => {
     const done = play(g, [s(60), s(20)], [s(50), s(10)])
     const h1 = syncHistory([], done, 1000)
     expect(h1).toHaveLength(1)
@@ -33,7 +33,7 @@ describe('syncHistory', () => {
     expect(syncHistory(h1, done, 2000)).toBe(h1)
   })
 
-  it('aktualisiert nach Korrektur, behält finishedAt', () => {
+  it('updates after a correction, keeps finishedAt', () => {
     const done = play(g, [s(60), s(20)], [s(50), s(10)])
     const h1 = syncHistory([], done, 1000)
     const round: Round = { [g.players[0].id]: s(0), [g.players[1].id]: s(200) }
@@ -43,7 +43,7 @@ describe('syncHistory', () => {
     expect(h2[0].finishedAt).toBe(1000)
   })
 
-  it('entfernt das Spiel, wenn es durch Undo wieder läuft', () => {
+  it('removes the game when undo makes it run again', () => {
     const done = play(g, [s(60), s(20)], [s(50), s(10)])
     const h1 = syncHistory([], done)
     expect(syncHistory(h1, gameReducer(done, { type: 'undoRound' }))).toEqual([])
@@ -57,7 +57,7 @@ describe('playerStats', () => {
   const g2 = play(createGame(['anna ', 'Ben'], 100), [s(20), s(110)])
   const history = [archive(g1, 1), archive(g2, 2)]
 
-  it('fasst Spieler über den Namen zusammen und zählt alles', () => {
+  it('merges players by name and counts everything', () => {
     const stats = playerStats(history)
     const anna = stats.find((x) => x.name.trim() === 'anna')!
     expect(anna).toMatchObject({ games: 2, wins: 1, rounds: 3, points: 130, busts: 0, flip7s: 1, bestRound: 70, bestGame: 110 })
@@ -66,7 +66,7 @@ describe('playerStats', () => {
     expect(ben).toMatchObject({ games: 2, wins: 1, rounds: 3, busts: 1, bestRound: 110 })
   })
 
-  it('records findet Bestwerte', () => {
+  it('records finds best values', () => {
     expect(records(history)).toMatchObject({
       games: 2,
       rounds: 3,
@@ -82,7 +82,7 @@ describe('removePlayerFromHistory', () => {
   const g2 = play(createGame(['Ben', 'Clara'], 100), [s(110), s(5)])
   const history = [archive(g1, 1), archive(g2, 2)]
 
-  it('entfernt Spieler (Name ohne Groß-/Kleinschreibung) aus allen Spielen samt Rundenwerten', () => {
+  it('removes a player (case-insensitive name) from all games including round scores', () => {
     const h = removePlayerFromHistory(history, 'clara')
     expect(h.every((g) => g.players.every((p) => p.name !== 'Clara'))).toBe(true)
     const claraId = g1.players[2].id
@@ -90,13 +90,13 @@ describe('removePlayerFromHistory', () => {
     expect(playerStats(h).map((x) => x.name).sort()).toEqual(['Anna', 'Ben'])
   })
 
-  it('Siege anderer bleiben, gelöschter Sieger wird nicht ersetzt', () => {
+  it('others keep their wins, a deleted winner is not replaced', () => {
     const h = removePlayerFromHistory(history, 'anna')
     expect(h[0].winnerId).toBe(g1.players[0].id)
     expect(playerStats(h).find((x) => x.name === 'Ben')!.wins).toBe(1)
   })
 
-  it('Spiele ohne verbleibende Spieler fallen weg, unbeteiligte bleiben unverändert', () => {
+  it('games without remaining players are dropped, unrelated ones stay unchanged', () => {
     const solo = archive(play(createGame(['Zoe', 'zoe '], 50), [s(60), s(0)]), 3)
     const h = removePlayerFromHistory([...history, solo], 'zoe')
     expect(h).toHaveLength(2)

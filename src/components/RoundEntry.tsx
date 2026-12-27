@@ -17,14 +17,14 @@ type Mode = 'cards' | 'manual'
 interface Draft {
   mode: Mode
   hand: Hand
-  /** Freitext-Eingabe im Zahl-Modus */
+  /** Free-text input in number mode */
   manual: string
 }
 
 interface Props {
   players: Player[]
   roundNumber: number
-  /** Vorhandene Runde beim Bearbeiten */
+  /** Existing round when editing */
   initial?: Round
   onSave: (round: Round) => void
   onCancel: () => void
@@ -57,7 +57,7 @@ function draftToScore(d: Draft): PlayerRoundScore {
   }
 }
 
-/** Rahmen für ausgewählte Karten */
+/** Outline for selected cards */
 const SELECTED = 'ring-4 ring-white ring-offset-2 ring-offset-slate-950 -translate-y-0.5'
 
 const toggle = (arr: number[], v: number) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
@@ -79,7 +79,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
     setDraft(player.id, (d) => ({ ...d, hand: fn(d.hand) }))
   }
 
-  /** Modus für aktuellen Spieler setzen und für alle folgenden, die noch nichts eingegeben haben */
+  /** Set the mode for the current player and all following players who haven't entered anything yet */
   const setMode = (mode: Mode) =>
     setDrafts((ds) => {
       const next = { ...ds }
@@ -89,7 +89,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
       return next
     })
 
-  /** Eingabe des aktuellen Spielers komplett leeren (Modus bleibt) */
+  /** Clear the current player's entry completely (mode is kept) */
   const resetCurrent = () => {
     haptic(HAPTIC.reset)
     setDraft(player.id, (d) => ({ ...d, hand: emptyHand(), manual: '' }))
@@ -125,7 +125,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
         </button>
       </header>
 
-      {/* Spieler-Tabs */}
+      {/* Player tabs */}
       <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-3">
         {players.map((p, i) => {
           const s = draftToScore(drafts[p.id])
@@ -265,7 +265,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
         </button>
       </div>
 
-      {/* Ergebnis */}
+      {/* Result */}
       <div className="mt-5 rounded-2xl bg-slate-900 px-4 py-4 text-center">
         {draft.mode === 'cards' && breakdown.flip7 && (
           <p className="mb-1 text-lg font-black text-accent">{t('entry.flip7Bonus')}</p>

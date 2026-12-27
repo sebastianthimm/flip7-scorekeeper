@@ -1,24 +1,24 @@
-/** Zahlenkarten im Spiel: 0 bis 12 */
+/** Number cards in the game: 0 to 12 */
 export const NUMBER_CARDS = Array.from({ length: 13 }, (_, i) => i)
 
-/** Bonus-Karten (Modifikatoren), die nach dem x2 addiert werden */
+/** Modifier cards, added after the x2 */
 export const BONUS_CARDS = [2, 4, 6, 8, 10] as const
 
-/** Bonus für 7 verschiedene Zahlenkarten */
+/** Bonus for 7 different number cards */
 export const FLIP7_BONUS = 15
 export const FLIP7_COUNT = 7
 
 export const DEFAULT_TARGET = 200
 
-/** Die Karten, die ein Spieler am Ende einer Runde vor sich liegen hat */
+/** The cards a player has in front of them at the end of a round */
 export interface Hand {
-  /** Verschiedene Zahlenkarten (0–12) */
+  /** Distinct number cards (0–12) */
   numbers: number[]
-  /** x2-Karte liegt aus */
+  /** x2 card is in play */
   doubled: boolean
-  /** Bonus-Karten (+2, +4, ...) */
+  /** Modifier cards (+2, +4, ...) */
   bonuses: number[]
-  /** Spieler hat eine doppelte Zahl gezogen → 0 Punkte */
+  /** Player drew a duplicate number → 0 points */
   busted: boolean
 }
 
@@ -38,8 +38,8 @@ export interface ScoreBreakdown {
 }
 
 /**
- * Rundenpunkte nach Flip-7-Regeln:
- * (Summe Zahlenkarten × 2 falls x2) + Bonus-Karten + 15 bei Flip 7. Bust = 0.
+ * Round score per the Flip 7 rules:
+ * (sum of number cards × 2 if x2) + modifier cards + 15 for Flip 7. Bust = 0.
  */
 export function scoreHand(hand: Hand): ScoreBreakdown {
   const numbers = [...new Set(hand.numbers)]
@@ -55,7 +55,7 @@ export function scoreHand(hand: Hand): ScoreBreakdown {
   return { numberSum, doubled: hand.doubled, bonusSum, flip7, busted: false, total }
 }
 
-/** Lesbare Rechnung, z. B. "22 × 2 + 4 + 15 = 63" */
+/** Human-readable calculation, e.g. "22 × 2 + 4 + 15 = 63" */
 export function formatBreakdown(b: ScoreBreakdown): string {
   if (b.busted) return 'Bust = 0'
   const parts: string[] = [String(b.numberSum) + (b.doubled ? ' × 2' : '')]

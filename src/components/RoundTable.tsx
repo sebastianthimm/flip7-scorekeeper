@@ -3,7 +3,7 @@ import type { Game } from '../lib/game'
 
 interface Props {
   game: Game
-  /** Wenn gesetzt, sind die Rundenköpfe (R1, R2 …) antippbar */
+  /** If set, the round headers (R1, R2 …) are tappable */
   onEditRound?: (index: number) => void
 }
 

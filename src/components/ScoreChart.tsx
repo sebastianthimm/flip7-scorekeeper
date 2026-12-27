@@ -2,14 +2,14 @@ import { useState, type PointerEvent } from 'react'
 import { useI18n } from '../i18n'
 import { totalFor, type Game } from '../lib/game'
 
-/** Farbe folgt dem Spieler (Sitzplatz), nie dem Rang */
+/** Color follows the player (seat), never the rank */
 const seriesColor = (index: number) => `var(--series-${(index % 8) + 1})`
 
 const W = 360
 const H = 220
 const M = { top: 12, bottom: 26, left: 34 }
 const PH = H - M.top - M.bottom
-/** Direktbeschriftung an den Linienenden nur bis 4 Spieler, darüber übernimmt die Legende */
+/** Direct labels at line ends only up to 4 players, beyond that the legend takes over */
 const MAX_DIRECT_LABELS = 4
 const LABEL_GAP = 13
 
@@ -19,7 +19,7 @@ function niceStep(max: number) {
   return ([1, 2, 2.5, 5, 10].find((m) => m * pow >= raw) ?? 10) * pow
 }
 
-/** Endbeschriftungen vertikal auseinanderschieben, damit sie sich nicht überlappen */
+/** Spread end labels vertically so they don't overlap */
 function spreadLabels(ys: number[]): number[] {
   const order = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y)
   for (let k = 1; k < order.length; k++) order[k].y = Math.max(order[k].y, order[k - 1].y + LABEL_GAP)
@@ -36,7 +36,7 @@ export function ScoreChart({ game }: { game: Game }) {
   const n = game.rounds.length
   if (n === 0) return null
 
-  // Kumulierte Punkte je Spieler, Runde 0 = Start bei 0
+  // Cumulative points per player, round 0 = start at 0
   const series = game.players.map((p, idx) => ({
     player: p,
     color: seriesColor(idx),
@@ -78,7 +78,7 @@ export function ScoreChart({ game }: { game: Game }) {
         role="img"
         aria-label={t('chart.aria', { count: n })}
       >
-        {/* Gitter + Achse */}
+        {/* Grid + axis */}
         {ticks.map((t) => (
           <g key={t}>
             <line
@@ -102,7 +102,7 @@ export function ScoreChart({ game }: { game: Game }) {
             </text>
           ))}
 
-        {/* Ziellinie */}
+        {/* Target line */}
         <line
           x1={M.left}
           x2={M.left + PW}
@@ -116,7 +116,7 @@ export function ScoreChart({ game }: { game: Game }) {
           {t('chart.target', { target: game.target })}
         </text>
 
-        {/* Linien */}
+        {/* Lines */}
         {series.map((s) => (
           <polyline
             key={s.player.id}
@@ -129,7 +129,7 @@ export function ScoreChart({ game }: { game: Game }) {
           />
         ))}
 
-        {/* Endpunkte mit Oberflächen-Ring + Direktbeschriftung */}
+        {/* End points with surface ring + direct labels */}
         {series.map((s, i) => (
           <g key={s.player.id}>
             <circle cx={x(n)} cy={y(s.values[n])} r={4} fill={s.color} stroke="var(--color-slate-900)" strokeWidth={2} />
@@ -141,7 +141,7 @@ export function ScoreChart({ game }: { game: Game }) {
           </g>
         ))}
 
-        {/* Fadenkreuz */}
+        {/* Crosshair */}
         {hover !== null && (
           <g pointerEvents="none">
             <line x1={x(hover)} x2={x(hover)} y1={M.top} y2={M.top + PH} stroke="var(--color-slate-500)" strokeWidth={1} />
@@ -159,7 +159,7 @@ export function ScoreChart({ game }: { game: Game }) {
           </g>
         )}
 
-        {/* Trefferfläche größer als die Linien */}
+        {/* Hit area larger than the lines */}
         <rect
           x={M.left - 10}
           y={0}
@@ -189,7 +189,7 @@ export function ScoreChart({ game }: { game: Game }) {
         </div>
       )}
 
-      {/* Legende (immer bei ≥ 2 Spielern) */}
+      {/* Legend (always with ≥ 2 players) */}
       <figcaption className="flex flex-wrap gap-x-3 gap-y-1 px-2 pt-1 pb-1 text-xs text-slate-300">
         {series.map((s) => (
           <span key={s.player.id} className="flex items-center gap-1.5">

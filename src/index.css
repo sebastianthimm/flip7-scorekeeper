@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Schrift auf farbigen Flächen (Akzent-Buttons) – in beiden Modi dunkel */
+  /* Text on colored surfaces (accent buttons) – dark in both modes */
   --color-ink: #020617;
-  /* Akzent als Textfarbe */
+  /* Accent as text color */
   --color-accent: oklch(82.8% 0.189 84.429);
   --font-sans: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
@@ -20,7 +20,7 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* Platz für Notch / Home-Indikator, wenn als App installiert */
+/* Room for notch / home indicator when installed as an app */
 .safe-top {
   padding-top: max(env(safe-area-inset-top), 0.75rem);
 }
@@ -32,7 +32,7 @@ button {
   touch-action: manipulation;
 }
 
-/* Kategorische Diagramm-Farben (validiert gegen slate-900, Reihenfolge = CVD-sicher) */
+/* Categorical chart colors (validated against slate-900, order = colorblind-safe) */
 :root {
   --series-1: #338ced;
   --series-2: #e76624;
@@ -44,21 +44,21 @@ button {
   --series-8: #eb6263;
 }
 
-/* ---------- Heller Modus ----------
-   Die Slate-Skala wird umgedreht, damit alle Komponenten ohne eigene light:-Klassen funktionieren.
-   Akzent-Textfarben werden für Kontrast auf hellem Grund abgedunkelt. */
+/* ---------- Light mode ----------
+   The slate scale is inverted so all components work without their own light: classes.
+   Accent text colors are darkened for contrast on light backgrounds. */
 html.light {
   color-scheme: light;
-  --color-slate-950: #f1f5f9; /* Seite */
-  --color-slate-900: #ffffff; /* Panels, Diagramm-Fläche */
-  --color-slate-800: #e2e8f0; /* Flächen, Buttons */
+  --color-slate-950: #f1f5f9; /* page */
+  --color-slate-900: #ffffff; /* panels, chart surface */
+  --color-slate-800: #e2e8f0; /* surfaces, buttons */
   --color-slate-700: #cbd5e1;
   --color-slate-600: #94a3b8;
   --color-slate-500: #64748b;
-  --color-slate-400: #475569; /* Sekundärtext */
+  --color-slate-400: #475569; /* secondary text */
   --color-slate-300: #334155;
   --color-slate-200: #1e293b;
-  --color-slate-100: #0f172a; /* Haupttext */
+  --color-slate-100: #0f172a; /* primary text */
   --color-slate-50: #020617;
   --color-white: #020617;
 
@@ -67,7 +67,7 @@ html.light {
   --color-emerald-300: oklch(50.8% 0.118 165.612); /* emerald-700 */
   --color-fuchsia-300: oklch(51.8% 0.253 323.949); /* fuchsia-700 */
 
-  /* Diagramm-Farben, Hellmodus-Stufen (Direktbeschriftung + Tabelle als Kontrast-Ausgleich) */
+  /* Chart colors, light-mode steps (direct labels + table compensate for lower contrast) */
   --series-1: #257de0;
   --series-2: #f47230;
   --series-3: #00b894;

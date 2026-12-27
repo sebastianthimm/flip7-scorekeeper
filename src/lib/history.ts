@@ -1,6 +1,6 @@
 import { gameStatus, type Game } from './game'
 
-/** Ein abgeschlossenes Spiel im Verlauf */
+/** A finished game in the history */
 export interface ArchivedGame extends Game {
   finishedAt: number
   winnerId: string
@@ -8,13 +8,13 @@ export interface ArchivedGame extends Game {
 
 const KEY = 'flip7.history.v1'
 
-/** Spieler werden über ihren Namen (ohne Groß-/Kleinschreibung) über Spiele hinweg zusammengefasst */
+/** Players are merged across games by their (case-insensitive) name */
 export const playerKey = (name: string) => name.trim().toLocaleLowerCase('de')
 
 /**
- * Entfernt einen Spieler (per Namensschlüssel) aus allen gespeicherten Spielen, inkl. seiner Rundenwerte.
- * Hat er ein Spiel gewonnen, bleibt winnerId stehen (Sieg wird nicht umverteilt).
- * Spiele ohne verbleibende Spieler fallen weg.
+ * Removes a player (by name key) from all saved games, including their round scores.
+ * If they won a game, winnerId stays (the win is not reassigned).
+ * Games without remaining players are dropped.
  */
 export function removePlayerFromHistory(history: ArchivedGame[], key: string): ArchivedGame[] {
   return history
@@ -44,7 +44,7 @@ export function saveHistory(list: ArchivedGame[]): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(list))
   } catch {
-    // ignorieren – Verlauf ist optional
+    // ignore – history is optional
   }
 }
 
@@ -54,10 +54,10 @@ const sameContent = (a: Game, b: Game) =>
   JSON.stringify(a.rounds) === JSON.stringify(b.rounds)
 
 /**
- * Hält den Verlauf mit dem aktuellen Spiel synchron:
- * - beendetes Spiel → eintragen bzw. aktualisieren (z. B. nach Korrektur der letzten Runde)
- * - nicht (mehr) beendet → wieder austragen (z. B. nach "Letzte Runde löschen")
- * Gibt dieselbe Array-Referenz zurück, wenn sich nichts ändert.
+ * Keeps the history in sync with the current game:
+ * - finished game → add or update it (e.g. after correcting the last round)
+ * - not (or no longer) finished → remove it (e.g. after "Delete last round")
+ * Returns the same array reference if nothing changes.
  */
 export function syncHistory(history: ArchivedGame[], game: Game | null, now = Date.now()): ArchivedGame[] {
   if (!game) return history

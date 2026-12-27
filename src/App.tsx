@@ -26,7 +26,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(getSettings)
   const [view, setView] = useState<View>({ kind: 'board' })
   const [sheet, setSheet] = useState<SheetKind | null>(null)
-  /** Namen des letzten Spiels, um sie bei "Neues Spiel" vorzubelegen */
+  /** Names from the last game, used to prefill "New game" */
   const [lastNames, setLastNames] = useState<string[]>([])
   const install = useInstallState()
   const locale = resolveLocale(settings.language)
@@ -52,7 +52,7 @@ export default function App() {
 
   const status = game ? gameStatus(game) : null
 
-  /** Nativer Installationsdialog, falls vorhanden – sonst Anleitung (iPhone, Firefox, …) */
+  /** Native install dialog if available – otherwise instructions (iPhone, Firefox, …) */
   const startInstall = async () => {
     if (await promptInstall()) setSheet(null)
     else setSheet('install')
@@ -94,7 +94,7 @@ export default function App() {
   } else if (view.kind === 'entry') {
     const editing = view.editIndex !== undefined
     const editRound = editing ? game.rounds[view.editIndex!] : undefined
-    // Beim Bearbeiten nur Spieler zeigen, die in dieser Runde dabei waren (später Hinzugekommene nicht)
+    // When editing, only show players who took part in that round (not ones added later)
     const players = editRound ? game.players.filter((p) => editRound[p.id]) : game.players
     screen = (
       <RoundEntry

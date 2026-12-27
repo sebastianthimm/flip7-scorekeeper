@@ -7,7 +7,7 @@ export function I18nProvider({ locale, children }: { locale: Locale; children: R
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 
-/** Rendert `**fett**` in übersetzten Texten als <b> (für Anleitungen) */
+/** Renders `**bold**` in translated texts as <b> (used in instructions) */
 export function Rich({ text }: { text: string }) {
   return (
     <>
@@ -16,7 +16,7 @@ export function Rich({ text }: { text: string }) {
   )
 }
 
-/** Flagge einer Sprache (SVG, sonst Emoji-Fallback) */
+/** Flag of a language (SVG, otherwise emoji fallback) */
 export function Flag({ locale, className = 'h-5 w-[30px]' }: { locale: Locale; className?: string }) {
   const svg = FLAG_SVGS[locale]
   if (!svg) return <span className="text-xl leading-none">{LOCALES[locale].flag}</span>

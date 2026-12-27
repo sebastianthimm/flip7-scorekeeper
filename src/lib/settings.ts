@@ -5,7 +5,7 @@ export type Theme = 'dark' | 'light' | 'system'
 export interface Settings {
   theme: Theme
   vibrate: boolean
-  /** 'auto' = Gerätesprache, sonst Englisch */
+  /** 'auto' = device language, otherwise English */
   language: LanguageSetting
 }
 
@@ -30,16 +30,16 @@ export function saveSettings(s: Settings) {
   try {
     localStorage.setItem(KEY, JSON.stringify(s))
   } catch {
-    // ignorieren
+    // ignore
   }
 }
 
-/** iPhones (Safari) und manche Browser (z. B. Firefox) unterstützen die Vibrations-API nicht */
+/** iPhones (Safari) and some browsers (e.g. Firefox) don't support the Vibration API */
 export const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'
 
 /**
- * Vibrationsmuster. Sehr kurze Impulse (< ~25 ms) ignorieren viele Android-Motoren komplett,
- * daher bewusst etwas länger.
+ * Vibration patterns. Many Android motors ignore very short pulses (< ~25 ms) entirely,
+ * so these are deliberately a bit longer.
  */
 export const HAPTIC = {
   tap: 35,
@@ -48,15 +48,15 @@ export const HAPTIC = {
   test: [200, 100, 200],
 } satisfies Record<string, number | number[]>
 
-/** Haptisches Feedback – nur wenn eingeschaltet und vom Gerät unterstützt */
+/** Haptic feedback – only if enabled and supported by the device */
 export function haptic(pattern: number | number[] = HAPTIC.tap) {
   if (current.vibrate && canVibrate) navigator.vibrate(pattern)
 }
 
 /**
- * Testvibration unabhängig vom Schalter.
- * Rückgabe: 'unsupported' (Browser kann es nicht), 'blocked' (Browser hat abgelehnt), 'ok' (Befehl angenommen –
- * ob das Handy wirklich vibriert, hängt dann noch von den Android-Einstellungen ab).
+ * Test vibration regardless of the toggle.
+ * Returns 'unsupported' (browser can't), 'blocked' (browser refused), 'ok' (command accepted –
+ * whether the phone actually vibrates still depends on the Android settings).
  */
 export function testVibration(): 'unsupported' | 'blocked' | 'ok' {
   if (!canVibrate) return 'unsupported'
@@ -75,7 +75,7 @@ export function applyTheme(theme: Theme) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'light' ? '#f1f5f9' : '#020617')
 }
 
-/** Bei "System" auf Änderungen des Geräte-Modus reagieren */
+/** With "system", react to changes of the device theme */
 export function watchSystemTheme(onChange: () => void): () => void {
   const mq = prefersLight()
   mq.addEventListener('change', onChange)

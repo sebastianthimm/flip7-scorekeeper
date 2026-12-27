@@ -2,9 +2,9 @@ import { totalFor } from './game'
 import { playerKey, type ArchivedGame } from './history'
 
 export interface PlayerStats {
-  /** Schlüssel zum Zusammenfassen über Spiele (Name ohne Groß-/Kleinschreibung) */
+  /** Key for merging across games (case-insensitive name) */
   key: string
-  /** Anzeigename (zuletzt verwendete Schreibweise) */
+  /** Display name (most recently used spelling) */
   name: string
   games: number
   wins: number
@@ -33,7 +33,7 @@ export function playerStats(history: ArchivedGame[]): PlayerStats[] {
       s.bestGame = Math.max(s.bestGame, totalFor(game, player.id))
       for (const round of game.rounds) {
         const r = round[player.id]
-        if (!r) continue // Spieler war in dieser Runde noch nicht dabei
+        if (!r) continue // player had not joined yet in this round
         s.rounds++
         s.points += r.points
         if (r.busted) s.busts++

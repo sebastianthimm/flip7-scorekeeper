@@ -10,9 +10,9 @@ import { ru } from './locales/ru'
 import { uk } from './locales/uk'
 
 /**
- * Verfügbare Sprachen (Reihenfolge = Reihenfolge in der Auswahl). Neue Sprache hinzufügen:
- *   1. src/i18n/locales/en.ts nach z. B. fr.ts kopieren und übersetzen (Typ `Messages` erzwingt Vollständigkeit)
- *   2. hier eine Zeile ergänzen (`flag` = Emoji als Fallback; optional ein SVG in flags.tsx)
+ * Available languages (order = order in the picker). To add a language:
+ *   1. copy src/i18n/locales/en.ts to e.g. fr.ts and translate it (the `Messages` type enforces completeness)
+ *   2. add one line here (`flag` = emoji fallback; optionally add an SVG in flags.tsx)
  */
 export const LOCALES = {
   en: { name: 'English', flag: '🇬🇧', intl: 'en-US', messages: en },
@@ -22,7 +22,7 @@ export const LOCALES = {
   it: { name: 'Italiano', flag: '🇮🇹', intl: 'it-IT', messages: it },
   pl: { name: 'Polski', flag: '🇵🇱', intl: 'pl-PL', messages: pl },
   uk: { name: 'Українська', flag: '🇺🇦', intl: 'uk-UA', messages: uk },
-  // Bewusst ohne Landesflagge: neutrales Sprachkürzel (siehe flags.tsx)
+  // Deliberately no national flag: neutral language badge (see flags.tsx)
   ru: { name: 'Русский', flag: '🌐', intl: 'ru-RU', messages: ru },
 } satisfies Record<string, { name: string; flag: string; intl: string; messages: Messages }>
 
@@ -32,7 +32,7 @@ export const FALLBACK_LOCALE: Locale = 'en'
 
 const isLocale = (x: string): x is Locale => x in LOCALES
 
-/** Erste passende Gerätesprache, sonst Englisch */
+/** First matching device language, otherwise English */
 export function detectLocale(languages: readonly string[] = navigator.languages ?? [navigator.language]): Locale {
   for (const lang of languages) {
     const base = lang.toLowerCase().split('-')[0]
@@ -48,7 +48,7 @@ export type Params = Record<string, string | number>
 const interpolate = (text: string, params?: Params) =>
   params ? text.replace(/\{(\w+)\}/g, (m, k: string) => (k in params ? String(params[k]) : m)) : text
 
-/** Übersetzungsfunktion für eine Sprache (auch außerhalb von React nutzbar, z. B. in Tests) */
+/** Translation function for one language (also usable outside React, e.g. in tests) */
 export function createTranslator(locale: Locale) {
   const { messages, intl } = LOCALES[locale]
   const plural = new Intl.PluralRules(intl)

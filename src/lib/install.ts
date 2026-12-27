@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-/** Chrome/Edge/Samsung-Internet-Ereignis, nicht in den Standard-DOM-Typen enthalten */
+/** Chrome/Edge/Samsung Internet event, not part of the standard DOM types */
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
@@ -11,10 +11,10 @@ let installed = false
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((l) => l())
 
-/** Muss früh aufgerufen werden – das Ereignis kommt oft direkt nach dem Laden */
+/** Must be called early – the event often fires right after loading */
 export function initInstallPrompt() {
   window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault() // eigenen Button statt Browser-Mini-Banner verwenden
+    e.preventDefault() // use our own button instead of the browser's mini banner
     deferred = e as BeforeInstallPromptEvent
     notify()
   })
@@ -33,13 +33,13 @@ export type Platform = 'ios' | 'android' | 'desktop'
 
 export function detectPlatform(): Platform {
   const ua = navigator.userAgent
-  // iPadOS meldet sich als Mac, hat aber Touch
+  // iPadOS reports itself as a Mac but has touch
   if (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios'
   if (/android/i.test(ua)) return 'android'
   return 'desktop'
 }
 
-/** Öffnet den nativen Installationsdialog (nur Android/Chrome/Edge). false = nicht verfügbar */
+/** Opens the native install dialog (Android/Chrome/Edge only). false = not available */
 export async function promptInstall(): Promise<boolean> {
   if (!deferred) return false
   const event = deferred
@@ -51,9 +51,9 @@ export async function promptInstall(): Promise<boolean> {
 }
 
 interface InstallState {
-  /** App läuft bereits installiert (vom Startbildschirm) */
+  /** App is already running installed (from the home screen) */
   standalone: boolean
-  /** Nativer Dialog verfügbar */
+  /** Native dialog available */
   canPrompt: boolean
 }
 
