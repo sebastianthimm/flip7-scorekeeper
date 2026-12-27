@@ -30,12 +30,33 @@ export function saveSettings(s: Settings) {
   }
 }
 
-/** iPhones (Safari) unterstützen die Vibrations-API nicht */
+/** iPhones (Safari) und manche Browser (z. B. Firefox) unterstützen die Vibrations-API nicht */
 export const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'
 
-/** Kurzes haptisches Feedback beim Antippen – nur wenn eingeschaltet und vom Gerät unterstützt */
-export function haptic(ms = 10) {
-  if (current.vibrate && canVibrate) navigator.vibrate(ms)
+/**
+ * Vibrationsmuster. Sehr kurze Impulse (< ~25 ms) ignorieren viele Android-Motoren komplett,
+ * daher bewusst etwas länger.
+ */
+export const HAPTIC = {
+  tap: 35,
+  reset: 60,
+  save: [40, 60, 40],
+  test: [200, 100, 200],
+} satisfies Record<string, number | number[]>
+
+/** Haptisches Feedback – nur wenn eingeschaltet und vom Gerät unterstützt */
+export function haptic(pattern: number | number[] = HAPTIC.tap) {
+  if (current.vibrate && canVibrate) navigator.vibrate(pattern)
+}
+
+/**
+ * Testvibration unabhängig vom Schalter.
+ * Rückgabe: 'unsupported' (Browser kann es nicht), 'blocked' (Browser hat abgelehnt), 'ok' (Befehl angenommen –
+ * ob das Handy wirklich vibriert, hängt dann noch von den Android-Einstellungen ab).
+ */
+export function testVibration(): 'unsupported' | 'blocked' | 'ok' {
+  if (!canVibrate) return 'unsupported'
+  return navigator.vibrate(HAPTIC.test) ? 'ok' : 'blocked'
 }
 
 const prefersLight = () => window.matchMedia('(prefers-color-scheme: light)')

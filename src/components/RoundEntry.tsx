@@ -9,7 +9,7 @@ import {
   scoreHand,
   type Hand,
 } from '../lib/scoring'
-import { haptic } from '../lib/settings'
+import { HAPTIC, haptic } from '../lib/settings'
 
 type Mode = 'cards' | 'manual'
 
@@ -89,7 +89,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
 
   /** Eingabe des aktuellen Spielers komplett leeren (Modus bleibt) */
   const resetCurrent = () => {
-    haptic(25)
+    haptic(HAPTIC.reset)
     setDraft(player.id, (d) => ({ ...d, hand: emptyHand(), manual: '' }))
   }
 
@@ -105,7 +105,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
         return
       }
     }
-    haptic(30)
+    haptic(HAPTIC.save)
     onSave(Object.fromEntries(players.map((p) => [p.id, draftToScore(drafts[p.id])])))
   }
 
