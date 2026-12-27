@@ -3,6 +3,7 @@ import { ranking } from '../lib/game'
 import type { ArchivedGame } from '../lib/history'
 import { playerStats, records } from '../lib/stats'
 import { RoundTable } from './RoundTable'
+import { ScoreChart } from './ScoreChart'
 
 interface Props {
   history: ArchivedGame[]
@@ -213,6 +214,11 @@ function GameDetail({ game, onBack, onDelete }: { game: ArchivedGame; onBack: ()
           </li>
         ))}
       </ol>
+
+      <section className="mt-6">
+        <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">Punkteverlauf</h2>
+        <ScoreChart game={game} />
+      </section>
 
       <section className="mt-6">
         <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">Runden</h2>

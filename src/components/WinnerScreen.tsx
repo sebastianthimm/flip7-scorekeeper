@@ -1,4 +1,5 @@
 import { ranking, type Game, type Player } from '../lib/game'
+import { ScoreChart } from './ScoreChart'
 
 interface Props {
   game: Game
@@ -34,6 +35,10 @@ export function WinnerScreen({ game, winner, onRematch, onNewGame, onUndo, onOpe
             </li>
           ))}
         </ol>
+
+        <div className="mt-4">
+          <ScoreChart game={game} />
+        </div>
 
         <div className="mt-auto flex flex-col gap-2 pt-8">
           <button

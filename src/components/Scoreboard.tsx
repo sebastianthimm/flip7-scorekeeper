@@ -1,5 +1,6 @@
 import { gameStatus, ranking, type Game } from '../lib/game'
 import { RoundTable } from './RoundTable'
+import { ScoreChart } from './ScoreChart'
 
 interface Props {
   game: Game
@@ -71,6 +72,13 @@ export function Scoreboard({ game, onAddRound, onEditRound, onUndo, onOpenMenu }
           </div>
           <RoundTable game={game} onEditRound={onEditRound} />
           <p className="mt-2 text-xs text-slate-500">Tippe auf eine Runde (R1, R2 …), um sie zu korrigieren.</p>
+        </section>
+      )}
+
+      {game.rounds.length > 0 && (
+        <section className="mt-6">
+          <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">Punkteverlauf</h2>
+          <ScoreChart game={game} />
         </section>
       )}
 
