@@ -55,6 +55,9 @@ function draftToScore(d: Draft): PlayerRoundScore {
   }
 }
 
+/** Rahmen für ausgewählte Karten */
+const SELECTED = 'ring-4 ring-white ring-offset-2 ring-offset-slate-950 -translate-y-0.5'
+
 const toggle = (arr: number[], v: number) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v])
 
 export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: Props) {
@@ -79,6 +82,9 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
       })
       return next
     })
+
+  /** Eingabe des aktuellen Spielers komplett leeren (Modus bleibt) */
+  const resetCurrent = () => setDraft(player.id, (d) => ({ ...d, hand: emptyHand(), manual: '' }))
 
   const save = () => onSave(Object.fromEntries(players.map((p) => [p.id, draftToScore(drafts[p.id])])))
 
@@ -150,7 +156,7 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
                       onClick={() => setHand((h) => ({ ...h, numbers: toggle(h.numbers, n) }))}
                       className={`aspect-[3/4] rounded-xl text-2xl font-black transition active:scale-95 disabled:opacity-25 ${
                         on
-                          ? 'bg-sky-400 text-slate-950 shadow-md shadow-sky-400/30'
+                          ? `bg-sky-400 text-slate-950 shadow-md shadow-sky-400/30 ${SELECTED}`
                           : 'bg-slate-800 text-slate-200'
                       }`}
                     >
@@ -166,8 +172,8 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
               <div className="grid grid-cols-6 gap-2">
                 <button
                   onClick={() => setHand((h) => ({ ...h, doubled: !h.doubled }))}
-                  className={`rounded-xl py-3 text-lg font-black active:scale-95 ${
-                    draft.hand.doubled ? 'bg-fuchsia-400 text-slate-950' : 'bg-slate-800 text-fuchsia-300'
+                  className={`rounded-xl py-3 text-lg font-black transition active:scale-95 ${
+                    draft.hand.doubled ? `bg-fuchsia-400 text-slate-950 ${SELECTED}` : 'bg-slate-800 text-fuchsia-300'
                   }`}
                 >
                   x2
@@ -178,8 +184,8 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
                     <button
                       key={b}
                       onClick={() => setHand((h) => ({ ...h, bonuses: toggle(h.bonuses, b) }))}
-                      className={`rounded-xl py-3 text-lg font-black active:scale-95 ${
-                        on ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-emerald-300'
+                      className={`rounded-xl py-3 text-lg font-black transition active:scale-95 ${
+                        on ? `bg-emerald-400 text-slate-950 ${SELECTED}` : 'bg-slate-800 text-emerald-300'
                       }`}
                     >
                       +{b}
@@ -227,15 +233,20 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
         >
           {draft.hand.busted ? '✗ BUST' : 'Bust'}
         </button>
-        {draft.mode === 'cards' && breakdown.flip7 && (
-          <div className="flex flex-1 items-center justify-center rounded-xl bg-amber-400 text-lg font-black text-slate-950">
-            FLIP 7! +15
-          </div>
-        )}
+        <button
+          onClick={resetCurrent}
+          disabled={isEmptyDraft(draft)}
+          className="flex-1 rounded-xl bg-slate-800 py-3 text-lg font-black text-slate-200 active:scale-95 disabled:opacity-30"
+        >
+          ↺ Zurücksetzen
+        </button>
       </div>
 
       {/* Ergebnis */}
       <div className="mt-5 rounded-2xl bg-slate-900 px-4 py-4 text-center">
+        {draft.mode === 'cards' && breakdown.flip7 && (
+          <p className="mb-1 text-lg font-black text-amber-400">FLIP 7! +15</p>
+        )}
         {draft.mode === 'cards' && (
           <p className="text-sm text-slate-400 tabular-nums">{formatBreakdown(breakdown)}</p>
         )}
