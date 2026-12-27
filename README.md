@@ -80,7 +80,7 @@ Build command `npm ci && npm run build`, publish directory `dist`.
 
 Issues and pull requests are welcome! Ideas that would help most:
 
-- 🌍 **Translations** – see below
+- 🌍 **Translations** – see below. Only English and German have been reviewed by a native speaker so far; if you spot a mistake in another language, please [open an issue](https://github.com/sebastianthimm/flip7-scorekeeper/issues) or send a PR.
 - 🐛 Bug reports from real game nights
 
 Please run `npm test` and `npm run lint` before opening a PR.

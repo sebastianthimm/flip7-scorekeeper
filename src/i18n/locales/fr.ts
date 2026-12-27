@@ -181,4 +181,13 @@ export const fr: Messages = {
   'install.desktopStep2':
     'Ou : menu du navigateur → **« Installer l’application »** / **« Caster, enregistrer et partager » → « Installer »**',
   'install.outro': 'Ensuite, l’app s’ouvre en plein écran depuis sa propre icône et fonctionne hors ligne.',
+
+  // About
+  'about.title': 'À propos',
+  'about.version': 'Version {version}',
+  'about.sourceCode': 'Code source sur GitHub',
+  'about.feedback': 'Signaler un problème ou améliorer une traduction',
+  'about.license': 'Open source sous licence MIT',
+  'about.privacy': 'Pas de compte, pas de suivi – tes données restent sur ton appareil.',
+  'about.disclaimer': 'Projet de fan non officiel, sans lien avec The Op Games.',
 }

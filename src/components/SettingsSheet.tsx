@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { LOCALES, useI18n } from '../i18n'
 import { Flag } from '../i18n/components'
 import type { MessageKey } from '../i18n/locales/en'
+import { APP_VERSION, ISSUES_URL, LICENSE_URL, REPO_URL } from '../lib/about'
 import { canVibrate, testVibration, type Settings, type Theme } from '../lib/settings'
 import { Sheet } from './Sheet'
 
@@ -105,6 +106,41 @@ export function SettingsSheet({ settings, onChange, onClose, onOpenLanguage }: P
           </p>
         )}
       </section>
+
+      <section className="mb-4">
+        <h3 className="mb-2 text-sm font-semibold tracking-wide text-slate-400 uppercase">{t('about.title')}</h3>
+        <div className="flex flex-col gap-2">
+          <ExternalLink href={REPO_URL} icon="🐙" label={t('about.sourceCode')} />
+          <ExternalLink href={ISSUES_URL} icon="💬" label={t('about.feedback')} />
+        </div>
+        <div className="mt-3 space-y-1 px-1 pb-2 text-sm text-slate-400">
+          <p>
+            <a href={LICENSE_URL} target="_blank" rel="noreferrer" className="underline hover:text-slate-200">
+              {t('about.license')}
+            </a>
+          </p>
+          <p>{t('about.privacy')}</p>
+          <p>{t('about.disclaimer')}</p>
+          <p className="text-slate-500">
+            Flip 7 Scorekeeper · {t('about.version', { version: APP_VERSION })}
+          </p>
+        </div>
+      </section>
     </Sheet>
+  )
+}
+
+function ExternalLink({ href, icon, label }: { href: string; icon: string; label: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="flex items-center gap-3 rounded-xl bg-slate-800 px-4 py-3.5 font-semibold hover:bg-slate-700"
+    >
+      <span className="text-lg">{icon}</span>
+      <span className="flex-1">{label}</span>
+      <span className="text-slate-400">↗</span>
+    </a>
   )
 }

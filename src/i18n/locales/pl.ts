@@ -186,4 +186,13 @@ export const pl: Messages = {
   'install.desktopStep1': 'Kliknij **ikonę instalacji** (ekran ze strzałką ↓) po prawej stronie paska adresu',
   'install.desktopStep2': 'Lub: menu przeglądarki → **„Zainstaluj aplikację”** / **„Przesyłaj, zapisz i udostępnij” → „Zainstaluj”**',
   'install.outro': 'Potem aplikacja uruchamia się na pełnym ekranie z własnej ikony i działa offline.',
+
+  // About
+  'about.title': 'O aplikacji',
+  'about.version': 'Wersja {version}',
+  'about.sourceCode': 'Kod źródłowy na GitHubie',
+  'about.feedback': 'Zgłoś problem lub popraw tłumaczenie',
+  'about.license': 'Open source na licencji MIT',
+  'about.privacy': 'Bez konta i bez śledzenia – Twoje dane zostają na Twoim urządzeniu.',
+  'about.disclaimer': 'Nieoficjalny projekt fanowski, niezwiązany z The Op Games.',
 }

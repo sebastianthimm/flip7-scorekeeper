@@ -180,4 +180,13 @@ export const it: Messages = {
   'install.desktopStep2':
     'Oppure: menu del browser → **«Installa app»** / **«Trasmetti, salva e condividi» → «Installa»**',
   'install.outro': 'Poi l’app si apre a schermo intero dalla sua icona e funziona anche offline.',
+
+  // About
+  'about.title': 'Informazioni',
+  'about.version': 'Versione {version}',
+  'about.sourceCode': 'Codice sorgente su GitHub',
+  'about.feedback': 'Segnala un problema o migliora una traduzione',
+  'about.license': 'Open source con licenza MIT',
+  'about.privacy': 'Nessun account, nessun tracciamento: i tuoi dati restano sul tuo dispositivo.',
+  'about.disclaimer': 'Progetto amatoriale non ufficiale, non affiliato a The Op Games.',
 }

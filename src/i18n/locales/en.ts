@@ -172,6 +172,15 @@ export const en = {
   'install.desktopStep1': 'Click the **install icon** (screen with ↓) on the right of the address bar',
   'install.desktopStep2': 'Or: browser menu → **“Install app”** / **“Cast, save and share” → “Install”**',
   'install.outro': 'Afterwards the app launches full-screen from its own icon and works offline.',
+
+  // About
+  'about.title': 'About',
+  'about.version': 'Version {version}',
+  'about.sourceCode': 'Source code on GitHub',
+  'about.feedback': 'Report a problem or improve a translation',
+  'about.license': 'Open source under the MIT license',
+  'about.privacy': 'No account, no tracking – your data stays on your device.',
+  'about.disclaimer': 'Unofficial fan project, not affiliated with The Op Games.',
 } as const
 
 export type MessageKey = keyof typeof en

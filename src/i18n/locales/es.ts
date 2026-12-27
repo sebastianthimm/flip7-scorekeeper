@@ -162,4 +162,13 @@ export const es: Messages = {
   'install.desktopStep1': 'Haz clic en el **icono de instalar** (pantalla con ↓) a la derecha de la barra de direcciones',
   'install.desktopStep2': 'O bien: menú del navegador → **«Instalar app»** o **«Enviar, guardar y compartir» → «Instalar»**',
   'install.outro': 'Después, la app se abre a pantalla completa desde su propio icono y funciona sin conexión.',
+
+  // About
+  'about.title': 'Acerca de',
+  'about.version': 'Versión {version}',
+  'about.sourceCode': 'Código fuente en GitHub',
+  'about.feedback': 'Informar de un problema o mejorar una traducción',
+  'about.license': 'Código abierto con licencia MIT',
+  'about.privacy': 'Sin cuenta ni seguimiento: tus datos se quedan en tu dispositivo.',
+  'about.disclaimer': 'Proyecto de fans no oficial, sin relación con The Op Games.',
 }

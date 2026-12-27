@@ -162,4 +162,13 @@ export const de: Messages = {
   'install.desktopStep2':
     'Oder: Browser-Menü → **„App installieren“** bzw. **„Streamen, speichern und teilen“ → „Installieren“**',
   'install.outro': 'Danach startet die App im Vollbild über ihr eigenes Icon und funktioniert auch offline.',
+
+  // About
+  'about.title': 'Über die App',
+  'about.version': 'Version {version}',
+  'about.sourceCode': 'Quellcode auf GitHub',
+  'about.feedback': 'Problem melden oder Übersetzung verbessern',
+  'about.license': 'Open Source unter MIT-Lizenz',
+  'about.privacy': 'Kein Konto, kein Tracking – deine Daten bleiben auf deinem Gerät.',
+  'about.disclaimer': 'Inoffizielles Fan-Projekt, nicht verbunden mit The Op Games.',
 }
