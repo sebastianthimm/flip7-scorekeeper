@@ -1,31 +1,106 @@
-# Flip 7 · Punkte-Zähler
+# 🃏 Flip 7 Scorekeeper
 
-Web-App (PWA) zum Zählen der Punkte beim Kartenspiel Flip 7 – fürs Handy, offline nutzbar, ohne Server.
+**An unofficial score tracker for the card game *Flip 7* – right on your phone.**
+Tap in the cards each player kept, and the app does the math: number cards, ×2, bonus cards, busts and the Flip 7 bonus. Installable, works offline, no account, no ads.
 
-## Funktionen
+**▶ Try it now: DEMO_URL**
 
-- Spieler anlegen, Zielpunktzahl wählen (Standard 200)
-- Runden eintragen per **Karten-Rechner** (Zahlen, x2, Bonus-Karten, Bust, Flip 7 automatisch) oder **direkter Zahl**
-- Rangliste, Rundentabelle, Runden nachträglich bearbeiten oder löschen
-- Sieger-Erkennung: Nach einer Runde mit ≥ Ziel gewinnt die höchste Punktzahl (Gleichstand → weiterspielen)
-- Spieler während des Spiels hinzufügen, umbenennen, entfernen, umsortieren
-- Verlauf abgeschlossener Spiele, Spielerstatistik (Siege, Ø pro Runde, Bust/Flip 7, Bestwerte)
-- Punkte-Diagramm mit Tooltip
-- Einstellungen: Dunkel / Hell / System, Vibration (abschaltbar)
-- Knopf „Zum Startbildschirm hinzufügen“ (nativer Dialog auf Android/Chrome, Anleitung auf iOS)
-- Alles bleibt im Browser gespeichert (localStorage), kein Server
+<p align="center">
+  <img src="docs/screenshots/1-card-calculator.png" width="19%" alt="Card calculator" />
+  <img src="docs/screenshots/2-scoreboard.png" width="19%" alt="Scoreboard with chart" />
+  <img src="docs/screenshots/3-winner.png" width="19%" alt="Winner screen" />
+  <img src="docs/screenshots/4-stats.png" width="19%" alt="Player statistics" />
+  <img src="docs/screenshots/5-light-mode.png" width="19%" alt="Light mode" />
+</p>
 
-## Punkte-Regeln
+> 🇩🇪 The app's interface is currently in **German**. Translations are welcome – see [Contributing](#contributing).
 
-`(Summe Zahlenkarten × 2 bei x2) + Bonus-Karten + 15 bei Flip 7` · Bust = 0
+## Features
 
-## Entwicklung
+- **Card calculator** – tap the cards a player kept; the score is calculated live (`22 × 2 + 4 = 48`). Flip 7 is detected automatically.
+- **Quick entry** – or just type the round score.
+- **Scoreboard** – ranking, progress to the target, round-by-round table, edit or undo any round.
+- **Winner detection** – the game ends after the round in which someone reaches the target (default 200); highest score wins.
+- **Score chart** – everyone's progress over the rounds, with tap-to-inspect tooltips.
+- **History & stats** – finished games are saved: wins, win rate, average per round, busts, Flip 7s, best round, best game.
+- **Players mid-game** – add, rename, remove or reorder players during a game.
+- **Dark / light / system theme**, optional **haptic feedback** (Android).
+- **Install to home screen** – full-screen app with its own icon; one tap on Android, step-by-step guide on iPhone.
+- **Private by design** – everything is stored locally in your browser. No server, no tracking.
+
+## Scoring rules
+
+| Cards | Points |
+|---|---|
+| Number cards (0–12) | face value, summed |
+| ×2 | doubles the number cards |
+| +2 / +4 / +6 / +8 / +10 | added after doubling |
+| Flip 7 (7 different numbers) | +15 bonus |
+| Bust (duplicate number) | 0 for the round |
+
+`round score = (sum of numbers × 2 if ×2) + bonus cards + 15 if Flip 7`
+
+## Install on your phone
+
+1. Open the demo link on your phone.
+2. Tap **„Zum Startbildschirm hinzufügen“** on the start screen.
+   - **Android (Chrome):** confirm the install dialog.
+   - **iPhone (Safari):** Share button → *Add to Home Screen*.
+
+## Development
+
+Requires Node.js 22+.
 
 ```bash
 npm install
-npm run dev      # Dev-Server, im WLAN auch vom Handy erreichbar
-npm test         # Unit-Tests (Vitest)
-npm run build    # Production-Build nach dist/
+npm run dev      # dev server, also reachable from your phone on the same Wi-Fi
+npm test         # unit tests (Vitest)
+npm run lint     # oxlint
+npm run build    # production build into dist/
 ```
 
-Stack: React, TypeScript, Vite, Tailwind CSS, vite-plugin-pwa.
+**Stack:** React · TypeScript · Vite · Tailwind CSS · vite-plugin-pwa — no backend.
+
+```
+src/lib/          game logic, scoring, history, stats (pure functions, unit-tested)
+src/components/   screens and UI components
+```
+
+### Deploy your own copy
+
+It's a static site – any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages, Render).
+For [Render](https://render.com), the included `render.yaml` blueprint sets everything up: *New → Blueprint →* select your fork.
+Build command `npm ci && npm run build`, publish directory `dist`.
+
+## Contributing
+
+Issues and pull requests are welcome! Ideas that would help most:
+
+- 🌍 **Translations** (English first) – the UI strings are currently German literals in `src/components/`
+- 🐛 Bug reports from real game nights
+
+Please run `npm test` and `npm run lint` before opening a PR.
+
+## License
+
+[MIT](LICENSE) © 2026 Sebastian Thimm
+
+## Disclaimer
+
+Unofficial fan project. Not affiliated with, endorsed or sponsored by The Op Games.
+*Flip 7* is a trademark of its respective owner. This app contains no game artwork or rule texts – you need the physical card game to play.
+
+---
+
+## 🇩🇪 Deutsch
+
+**Inoffizieller Punkte-Zähler für das Kartenspiel *Flip 7*.**
+Karten antippen, die App rechnet: Zahlenkarten, ×2, Bonuskarten, Bust und Flip-7-Bonus. Als App auf dem Handy installierbar, funktioniert offline, ohne Konto und ohne Werbung. Alle Daten bleiben auf deinem Gerät.
+
+**▶ Direkt ausprobieren: DEMO_URL**
+
+**Installieren:** Link auf dem Handy öffnen → auf dem Startbildschirm der App **„Zum Startbildschirm hinzufügen“** tippen.
+
+**Funktionen:** Karten-Rechner oder direkte Zahleneingabe · Rangliste und Rundentabelle · Runden korrigieren · Sieger-Erkennung · Punkte-Diagramm · Verlauf und Spielerstatistik · Spieler während des Spiels bearbeiten · Dunkel/Hell · Vibration (Android, abschaltbar).
+
+Inoffizielles Fan-Projekt, nicht verbunden mit The Op Games. Zum Spielen brauchst du das echte Kartenspiel.

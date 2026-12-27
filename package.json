@@ -1,7 +1,9 @@
 {
-  "name": "flip7",
+  "name": "flip7-scorekeeper",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Unofficial score tracker for the card game Flip 7 – installable PWA, works offline",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
