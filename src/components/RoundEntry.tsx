@@ -86,7 +86,20 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
   /** Eingabe des aktuellen Spielers komplett leeren (Modus bleibt) */
   const resetCurrent = () => setDraft(player.id, (d) => ({ ...d, hand: emptyHand(), manual: '' }))
 
-  const save = () => onSave(Object.fromEntries(players.map((p) => [p.id, draftToScore(drafts[p.id])])))
+  const save = () => {
+    const empty = players.filter((p) => isEmptyDraft(drafts[p.id]))
+    if (empty.length > 0) {
+      const names = empty.map((p) => p.name).join(', ')
+      const ok = confirm(
+        `Für ${names} wurde nichts eingetragen.\n\nTrotzdem mit 0 Punkten speichern?\n(Abbrechen springt zum ersten fehlenden Spieler)`,
+      )
+      if (!ok) {
+        setStep(players.indexOf(empty[0]))
+        return
+      }
+    }
+    onSave(Object.fromEntries(players.map((p) => [p.id, draftToScore(drafts[p.id])])))
+  }
 
   const score = draftToScore(draft)
   const breakdown = scoreHand(draft.hand)
@@ -118,7 +131,9 @@ export function RoundEntry({ players, roundNumber, initial, onSave, onCancel }: 
               }`}
             >
               <span className="max-w-20 truncate text-xs font-semibold">{p.name}</span>
-              <span className="text-lg leading-tight font-black tabular-nums">{s.busted ? '✗' : s.points}</span>
+              <span className="text-lg leading-tight font-black tabular-nums">
+                {isEmptyDraft(drafts[p.id]) ? '–' : s.busted ? '✗' : s.points}
+              </span>
             </button>
           )
         })}
